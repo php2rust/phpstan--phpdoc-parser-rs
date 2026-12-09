@@ -1,0 +1,28 @@
+[package]
+name = "phpstan-phpdoc-parser"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of phpstan/phpdoc-parser"
+# The integration tests build as one binary (tests/main.rs).
+autotests = false
+
+[lib]
+name = "phpdoc_parser"
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+php-pcre = { workspace = true }
+php-value = { workspace = true }
+
+[dev-dependencies]
+php-pcre = { workspace = true }
+rstest = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true
