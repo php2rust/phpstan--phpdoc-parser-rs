@@ -1,0 +1,61 @@
+# phpstan/phpdoc-parser at 1bc0488cf416c438c4b2194bebf57840f16c1eb6: upstream test	method	status	rust test
+tests/PHPStan/Ast/Attributes/AttributesTest.php	AttributesTest::testGetAttribute	pending	
+tests/PHPStan/Ast/Attributes/AttributesTest.php	AttributesTest::testSetAttribute	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testDontTraverseChildren	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testDontTraverseCurrentAndChildren	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testInvalidDeepArray	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testInvalidReturn	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testMerge	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testModifying	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testNoCloneNodes	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testNonModifying	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testRemoveFromEnter	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testRemoveFromLeave	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testReturnArrayFromEnter	pending	
+tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testStopTraversal	pending	
+tests/PHPStan/Ast/NodeVisitor/CloningVisitorTest.php	CloningVisitorTest::testVisitor	pending	
+tests/PHPStan/Ast/ToString/ConstExprToStringTest.php	ConstExprToStringTest::testPrinter	pending	
+tests/PHPStan/Ast/ToString/ConstExprToStringTest.php	ConstExprToStringTest::testToString	ported	crates/phpdoc-parser/tests/ast/to_string/const_expr_to_string_test.rs::testToString
+tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	PhpDocToStringTest::testFullPhpDocPrinter	pending	
+tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	PhpDocToStringTest::testFullPhpDocToString	pending	
+tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	PhpDocToStringTest::testTagValueNodePrinter	pending	
+tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	PhpDocToStringTest::testTagValueNodeToString	pending	
+tests/PHPStan/Ast/ToString/TypeToStringTest.php	TypeToStringTest::testToString	ported	crates/phpdoc-parser/tests/ast/to_string/type_to_string_test.rs::testToString
+tests/PHPStan/Ast/Type/NameNodeTest.php	NameNodeTest::testFullyQualified	ported	crates/phpdoc-parser/tests/ast/types/name_node_test.rs::testFullyQualified
+tests/PHPStan/Ast/Type/NameNodeTest.php	NameNodeTest::testRelative	ported	crates/phpdoc-parser/tests/ast/types/name_node_test.rs::testRelative
+tests/PHPStan/Ast/Type/NameNodeTest.php	NameNodeTest::testRelativeRejectsFullyQualifiedName	ported	crates/phpdoc-parser/tests/ast/types/name_node_test.rs::testRelativeRejectsFullyQualifiedName
+tests/PHPStan/Ast/Type/NameNodeTest.php	NameNodeTest::testSetState	n/a: var_export() and eval() round trip of PHP objects	
+tests/PHPStan/Lexer/LexerTest.php	LexerTest::testTokenPatternsHaveNoCapturingGroups	ported	crates/phpdoc-parser/tests/lexer/lexer_test.rs::testTokenPatternsHaveNoCapturingGroups
+tests/PHPStan/Parser/ConstExprParserTest.php	ConstExprParserTest::testParse	ported	crates/phpdoc-parser/tests/parser/const_expr_parser_test.rs::testParse
+tests/PHPStan/Parser/ConstExprParserTest.php	ConstExprParserTest::testVerifyAttributes	ported	crates/phpdoc-parser/tests/parser/const_expr_parser_test.rs::testVerifyAttributes
+tests/PHPStan/Parser/FuzzyTest.php	FuzzyTest::testConstExprParser	pending	
+tests/PHPStan/Parser/FuzzyTest.php	FuzzyTest::testPhpDocParser	pending	
+tests/PHPStan/Parser/FuzzyTest.php	FuzzyTest::testTypeParser	pending	
+tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testConstantExprGrammarReadsWhatConstExprParserReads	pending	
+tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testPhpDocGrammarReadsWhatPhpDocParserReads	pending	
+tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testTypeGrammarReadsWhatTypeParserReads	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testBug132	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testCommentInsideGenericTypeIsAlwaysFlushed	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testDeepNodesLinesAndIndexes	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testDoctrine	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testLinesAndIndexes	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testNegatedAssertionToString	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testParse	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testParseTagValue	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testReturnTypeLinesAndIndexes	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testTextBetweenTagsBelongsToDescription	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testVerifyAttributes	pending	
+tests/PHPStan/Parser/TokenIteratorTest.php	TokenIteratorTest::testCurrentTokenOffset	ported	crates/phpdoc-parser/tests/parser/token_iterator_test.rs::testCurrentTokenOffset
+tests/PHPStan/Parser/TokenIteratorTest.php	TokenIteratorTest::testGetDetectedNewline	pending	
+tests/PHPStan/Parser/TypeParserTest.php	TypeParserTest::testLinesAndIndexes	ported	crates/phpdoc-parser/tests/parser/type_parser_test.rs::testLinesAndIndexes
+tests/PHPStan/Parser/TypeParserTest.php	TypeParserTest::testParse	ported	crates/phpdoc-parser/tests/parser/type_parser_test.rs::testParse
+tests/PHPStan/Parser/TypeParserTest.php	TypeParserTest::testVerifyAttributes	ported	crates/phpdoc-parser/tests/parser/type_parser_test.rs::testVerifyAttributes
+tests/PHPStan/Printer/DifferTest.php	DifferTest::testDiff	pending	
+tests/PHPStan/Printer/DifferTest.php	DifferTest::testDiffWithReplacements	pending	
+tests/PHPStan/Printer/IntegrationPrinterWithPhpParserTest.php	IntegrationPrinterWithPhpParserTest::testPrint	pending	
+tests/PHPStan/Printer/PrinterTest.php	PrinterTest::testPrintFormatPreserving	pending	
+tests/PHPStan/Printer/PrinterTest.php	PrinterTest::testPrintFormatPreservingNameNodes	pending	
+tests/PHPStan/Printer/PrinterTest.php	PrinterTest::testPrintNameNodes	pending	
+tests/PHPStan/Printer/PrinterTest.php	PrinterTest::testPrintPhpDocNode	pending	
+tests/PHPStan/Printer/PrinterTest.php	PrinterTest::testPrintType	pending	
+tests/PHPStan/Printer/PrinterTest.php	PrinterTest::testPrintTypeAliasImportWithNameNode	pending	

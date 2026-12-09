@@ -1,0 +1,98 @@
+# phpstan/phpdoc-parser at 1bc0488cf416c438c4b2194bebf57840f16c1eb6: upstream file	classes	code lines	status	rust files
+src/Ast/AbstractNodeVisitor.php	AbstractNodeVisitor	21	pending	
+src/Ast/Attribute.php	Attribute	11	ported	crates/phpdoc-parser/src/ast/attribute.rs
+src/Ast/Comment.php	Comment	23	ported	crates/phpdoc-parser/src/ast/comment.rs
+src/Ast/ConstExpr/ConstExprArrayItemNode.php	ConstExprArrayItemNode	32	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/ConstExpr/ConstExprArrayNode.php	ConstExprArrayNode	27	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/ConstExpr/ConstExprFalseNode.php	ConstExprFalseNode	21	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/ConstExpr/ConstExprFloatNode.php	ConstExprFloatNode	26	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/ConstExpr/ConstExprIntegerNode.php	ConstExprIntegerNode	26	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/ConstExpr/ConstExprNode.php	ConstExprNode	6	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/ConstExpr/ConstExprNullNode.php	ConstExprNullNode	21	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/ConstExpr/ConstExprStringNode.php	ConstExprStringNode	67	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/ConstExpr/ConstExprTrueNode.php	ConstExprTrueNode	21	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/ConstExpr/ConstFetchNode.php	ConstFetchNode	31	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/ConstExpr/DoctrineConstExprStringNode.php	DoctrineConstExprStringNode	39	ported	crates/phpdoc-parser/src/ast/const_expr.rs
+src/Ast/Node.php	Node	9	ported	crates/phpdoc-parser/src/ast/mod.rs
+src/Ast/NodeAttributes.php	NodeAttributes	26	ported	crates/phpdoc-parser/src/ast/mod.rs
+src/Ast/NodeTraverser.php	NodeTraverser	212	pending	
+src/Ast/NodeVisitor.php	NodeVisitor	9	pending	
+src/Ast/NodeVisitor/CloningVisitor.php	CloningVisitor	14	pending	
+src/Ast/PhpDoc/AssertTagMethodValueNode.php	AssertTagMethodValueNode	40	pending	
+src/Ast/PhpDoc/AssertTagPropertyValueNode.php	AssertTagPropertyValueNode	40	pending	
+src/Ast/PhpDoc/AssertTagValueNode.php	AssertTagValueNode	38	pending	
+src/Ast/PhpDoc/DeprecatedTagValueNode.php	DeprecatedTagValueNode	27	pending	
+src/Ast/PhpDoc/Doctrine/DoctrineAnnotation.php	DoctrineAnnotation	31	pending	
+src/Ast/PhpDoc/Doctrine/DoctrineArgument.php	DoctrineArgument	34	pending	
+src/Ast/PhpDoc/Doctrine/DoctrineArray.php	DoctrineArray	29	pending	
+src/Ast/PhpDoc/Doctrine/DoctrineArrayItem.php	DoctrineArrayItem	36	pending	
+src/Ast/PhpDoc/Doctrine/DoctrineTagValueNode.php	DoctrineTagValueNode	33	pending	
+src/Ast/PhpDoc/ExtendsTagValueNode.php	ExtendsTagValueNode	30	pending	
+src/Ast/PhpDoc/GenericTagValueNode.php	GenericTagValueNode	26	pending	
+src/Ast/PhpDoc/ImplementsTagValueNode.php	ImplementsTagValueNode	30	pending	
+src/Ast/PhpDoc/InvalidTagValueNode.php	InvalidTagValueNode	48	pending	
+src/Ast/PhpDoc/MethodTagValueNode.php	MethodTagValueNode	44	pending	
+src/Ast/PhpDoc/MethodTagValueParameterNode.php	MethodTagValueParameterNode	41	pending	
+src/Ast/PhpDoc/MixinTagValueNode.php	MixinTagValueNode	30	pending	
+src/Ast/PhpDoc/ParamClosureThisTagValueNode.php	ParamClosureThisTagValueNode	32	pending	
+src/Ast/PhpDoc/ParamImmediatelyInvokedCallableTagValueNode.php	ParamImmediatelyInvokedCallableTagValueNode	29	pending	
+src/Ast/PhpDoc/ParamLaterInvokedCallableTagValueNode.php	ParamLaterInvokedCallableTagValueNode	29	pending	
+src/Ast/PhpDoc/ParamOutTagValueNode.php	ParamOutTagValueNode	32	pending	
+src/Ast/PhpDoc/ParamTagValueNode.php	ParamTagValueNode	38	pending	
+src/Ast/PhpDoc/PhpDocChildNode.php	PhpDocChildNode	6	pending	
+src/Ast/PhpDoc/PhpDocNode.php	PhpDocNode	256	pending	
+src/Ast/PhpDoc/PhpDocTagNode.php	PhpDocTagNode	33	pending	
+src/Ast/PhpDoc/PhpDocTagValueNode.php	PhpDocTagValueNode	6	pending	
+src/Ast/PhpDoc/PhpDocTextNode.php	PhpDocTextNode	26	pending	
+src/Ast/PhpDoc/PropertyTagValueNode.php	PropertyTagValueNode	32	pending	
+src/Ast/PhpDoc/PureUnlessCallableIsImpureTagValueNode.php	PureUnlessCallableIsImpureTagValueNode	29	pending	
+src/Ast/PhpDoc/PureUnlessParameterIsPassedTagValueNode.php	PureUnlessParameterIsPassedTagValueNode	29	pending	
+src/Ast/PhpDoc/RequireExtendsTagValueNode.php	RequireExtendsTagValueNode	30	pending	
+src/Ast/PhpDoc/RequireImplementsTagValueNode.php	RequireImplementsTagValueNode	30	pending	
+src/Ast/PhpDoc/ReturnTagValueNode.php	ReturnTagValueNode	30	pending	
+src/Ast/PhpDoc/SealedTagValueNode.php	SealedTagValueNode	30	pending	
+src/Ast/PhpDoc/SelfOutTagValueNode.php	SelfOutTagValueNode	30	pending	
+src/Ast/PhpDoc/TemplateTagValueNode.php	TemplateTagValueNode	39	ported	crates/phpdoc-parser/src/ast/php_doc.rs
+src/Ast/PhpDoc/ThrowsTagValueNode.php	ThrowsTagValueNode	30	pending	
+src/Ast/PhpDoc/TypeAliasImportTagValueNode.php	TypeAliasImportTagValueNode	37	pending	
+src/Ast/PhpDoc/TypeAliasTagValueNode.php	TypeAliasTagValueNode	36	pending	
+src/Ast/PhpDoc/TypelessParamTagValueNode.php	TypelessParamTagValueNode	35	pending	
+src/Ast/PhpDoc/UsesTagValueNode.php	UsesTagValueNode	30	pending	
+src/Ast/PhpDoc/VarTagValueNode.php	VarTagValueNode	32	pending	
+src/Ast/Type/ArrayShapeItemNode.php	ArrayShapeItemNode	43	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/ArrayShapeNode.php	ArrayShapeNode	54	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/ArrayShapeUnsealedTypeNode.php	ArrayShapeUnsealedTypeNode	33	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/ArrayTypeNode.php	ArrayTypeNode	33	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/CallableTypeNode.php	CallableTypeNode	42	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/CallableTypeParameterNode.php	CallableTypeParameterNode	40	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/ConditionalTypeForParameterNode.php	ConditionalTypeForParameterNode	42	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/ConditionalTypeNode.php	ConditionalTypeNode	44	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/ConstTypeNode.php	ConstTypeNode	27	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/FullyQualifiedNameNode.php	FullyQualifiedNameNode	19	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/GenericTypeNode.php	GenericTypeNode	47	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/IdentifierTypeNode.php	IdentifierTypeNode	26	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/IntersectionTypeNode.php	IntersectionTypeNode	33	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/InvalidTypeNode.php	InvalidTypeNode	39	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/NameNode.php	NameNode	11	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/NameNodeTrait.php	NameNodeTrait	41	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/NullableTypeNode.php	NullableTypeNode	29	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/ObjectShapeItemNode.php	ObjectShapeItemNode	41	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/ObjectShapeNode.php	ObjectShapeNode	28	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/OffsetAccessTypeNode.php	OffsetAccessTypeNode	34	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/RelativeNameNode.php	RelativeNameNode	24	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/TemplateDeclarationTypeNode.php	TemplateDeclarationTypeNode	28	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/ThisTypeNode.php	ThisTypeNode	21	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/TypeNode.php	TypeNode	6	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Ast/Type/UnionTypeNode.php	UnionTypeNode	33	ported	crates/phpdoc-parser/src/ast/types.rs
+src/Lexer/Lexer.php	Lexer	165	ported	crates/phpdoc-parser/src/lexer.rs
+src/Parser/ConstExprParser.php	ConstExprParser	227	ported	crates/phpdoc-parser/src/parser/const_expr_parser.rs
+src/Parser/IntegerLiteralNormalizer.php	IntegerLiteralNormalizer	65	ported	crates/phpdoc-parser/src/parser/integer_literal_normalizer.rs
+src/Parser/ParserException.php	ParserException	73	ported	crates/phpdoc-parser/src/parser/parser_exception.rs
+src/Parser/PhpDocParser.php	PhpDocParser	1016	pending	
+src/Parser/StringUnescaper.php	StringUnescaper	79	ported	crates/phpdoc-parser/src/parser/string_unescaper.rs
+src/Parser/TokenIterator.php	TokenIterator	316	ported	crates/phpdoc-parser/src/parser/token_iterator.rs
+src/Parser/TypeParser.php	TypeParser	895	ported	crates/phpdoc-parser/src/parser/type_parser.rs
+src/ParserConfig.php	ParserConfig	14	ported	crates/phpdoc-parser/src/parser_config.rs
+src/Printer/DiffElem.php	DiffElem	18	pending	
+src/Printer/Differ.php	Differ	118	pending	
+src/Printer/Printer.php	Printer	938	pending	

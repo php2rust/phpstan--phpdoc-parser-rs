@@ -1,0 +1,7 @@
+# Upstream packages, checked out at upstream/<package> by
+# scripts/fetch-upstream.sh. symfony/demo f42980c does not install
+# phpstan/phpdoc-parser (phpstan/phpstan ships it inside its phar), so the
+# pin is the latest release when the port started (December 9, 2026);
+# symfony/type-info 8.1 accepts ^1.30|^2.0.
+# package	version	reference	repository
+phpstan/phpdoc-parser	2.6.1	1bc0488cf416c438c4b2194bebf57840f16c1eb6	https://github.com/phpstan/phpdoc-parser.git
