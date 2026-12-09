@@ -15,6 +15,11 @@ pub static TYPE_PARSER: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../data/type_parser.json")).expect("recorded JSON")
 });
 
+/// `tests/data/php_doc_parser.json`.
+pub static PHP_DOC_PARSER: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../data/php_doc_parser.json")).expect("recorded JSON")
+});
+
 /// The rows of one section of a recording.
 pub fn rows<'a>(data: &'a Value, section: &str) -> &'a [Value] {
     data[section].as_array().map_or(&[], Vec::as_slice)

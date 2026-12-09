@@ -1,13 +1,13 @@
-//! Port of the `PHPStan\PhpDocParser\Ast\PhpDoc` namespace: the PHPDoc
-//! node and its tag values.
+//! Port of `PHPStan\PhpDocParser\Ast\PhpDoc\TemplateTagValueNode`.
 //!
 //! Upstream: phpstan/phpdoc-parser src/Ast/PhpDoc/TemplateTagValueNode.php
 
 use std::fmt;
 use std::fmt::Write as _;
 
-use super::types::TypeNode;
-use super::{Attributes, impl_node};
+use super::php_trim;
+use crate::ast::types::TypeNode;
+use crate::ast::{Attributes, impl_node};
 
 /// `TemplateTagValueNode`: `@template T of Bound super Lower = Default
 /// description`, also a template of a callable type.
@@ -63,11 +63,6 @@ impl fmt::Display for TemplateTagValueNode {
         write!(s, " {}", self.description)?;
         f.write_str(php_trim(&s))
     }
-}
-
-/// PHP's `trim()` with its default characters.
-pub(crate) fn php_trim(s: &str) -> &str {
-    s.trim_matches(|c| matches!(c, ' ' | '\t' | '\n' | '\r' | '\0' | '\x0B'))
 }
 
 impl_node!(TemplateTagValueNode);

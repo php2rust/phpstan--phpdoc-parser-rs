@@ -56,6 +56,8 @@ namespace {
 		$out = ['class' => $reflection->getShortName()];
 		if ($value instanceof \PHPStan\PhpDocParser\Ast\Type\InvalidTypeNode) {
 			$out['exception'] = $value->getException()->getMessage();
+		} elseif ($value instanceof \PHPStan\PhpDocParser\Ast\PhpDoc\InvalidTagValueNode) {
+			$out['exception'] = $value->exception->getMessage();
 		} elseif ($value instanceof \Throwable) {
 			$out['message'] = $value->getMessage();
 			return $out;

@@ -226,7 +226,7 @@ impl TypeParser {
                     let (callable, parsed) = self.try_parse_callable(tokens, r#type, true);
                     r#type = callable;
                     if !parsed {
-                        r#type = self.parse_generic(tokens, r#type)?;
+                        r#type = TypeNode::Generic(self.parse_generic(tokens, r#type)?);
                         if tokens.is_current_token_type(&[TokenKind::OpenSquareBracket]) {
                             r#type = self.try_parse_array_or_offset_access(tokens, r#type);
                         }
@@ -447,7 +447,7 @@ impl TypeParser {
         &self,
         tokens: &mut TokenIterator,
         base_type: TypeNode,
-    ) -> Result<TypeNode> {
+    ) -> Result<GenericTypeNode> {
         tokens.consume_token_type(TokenKind::OpenAngleBracket)?;
         tokens.skip_new_line_tokens_and_consume_comments();
         let start = start_attributes(&base_type);
@@ -466,8 +466,7 @@ impl TypeParser {
             variances.push(variance);
             tokens.skip_new_line_tokens_and_consume_comments();
         }
-        let mut r#type =
-            TypeNode::Generic(GenericTypeNode::new(base_type, generic_types, variances));
+        let mut r#type = GenericTypeNode::new(base_type, generic_types, variances);
         if let Some(start) = start {
             r#type = self.enrich_with_attributes(tokens, r#type, start);
         } else {
@@ -701,7 +700,7 @@ impl TypeParser {
                 let mut r#type = TypeNode::identifier(current_token_value);
                 if tokens.is_current_token_type(&[TokenKind::OpenAngleBracket]) {
                     let enriched = self.enrich_with_attributes(tokens, r#type, start);
-                    r#type = self.parse_generic(tokens, enriched)?;
+                    r#type = TypeNode::Generic(self.parse_generic(tokens, enriched)?);
                     if tokens.is_current_token_type(&[TokenKind::OpenSquareBracket]) {
                         let enriched = self.enrich_with_attributes(tokens, r#type, start);
                         r#type = self.try_parse_array_or_offset_access(tokens, enriched);

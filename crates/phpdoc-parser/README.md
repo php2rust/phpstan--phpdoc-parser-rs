@@ -6,7 +6,8 @@ A Rust port of [phpstan/phpdoc-parser](https://github.com/phpstan/phpdoc-parser)
 ## Contract
 
 What is ported and checked against PHP 8.4 (the upstream tests, and data
-providers recorded with `scripts/record.sh type_parser`):
+providers recorded with `scripts/record.sh type_parser` and
+`scripts/record.sh php_doc_parser`):
 
 | Upstream | Rust | Notes |
 | --- | --- | --- |
@@ -20,10 +21,13 @@ providers recorded with `scripts/record.sh type_parser`):
 | `Ast\Node`, `NodeAttributes`, `Attribute`, `Comment` | `ast::{Node, Attributes, AttributeValue, Attribute, Comment}` | Attribute values are integers, strings or comment lists. |
 | `Ast\ConstExpr\*` | `ast::const_expr` | `ConstExprNode` is an enum, one variant per class. |
 | `Ast\Type\*` | `ast::types` | `TypeNode` is an enum, one variant per class; `__toString()` is `Display`. |
-| `Ast\PhpDoc\TemplateTagValueNode` | `ast::php_doc::TemplateTagValueNode` | |
+| `Parser\PhpDocParser` | `parser::PhpDocParser` | `parse()` returns `Err` where PHP throws a `ParserException` before the first tag. |
+| `Ast\PhpDoc\*` | `ast::php_doc` | `PhpDocTagValueNode` is an enum, one variant per class; `PhpDocChildNode` is `Tag` or `Text`. `InvalidTagValueNode::exception()` stands for the magic `$exception` property. |
+| `Ast\PhpDoc\Doctrine\*` | `ast::php_doc::doctrine` | Values and array keys are enums (`DoctrineValue`, `DoctrineArrayKey`). |
 
-Not ported yet: `PhpDocParser` and the other PHPDoc nodes, `Printer`,
-`NodeTraverser` and the visitors. The reprint through the `Printer` in
-`TypeParserTest::testParse` comes with the `Printer`.
+Not ported yet: `Printer`, `NodeTraverser` and the visitors. The reprint
+through the `Printer` in `TypeParserTest::testParse` and the `Printer` tests
+of `PhpDocToStringTest` come with the `Printer`.
 
-Not applicable: the `var_export()` and `eval()` round trips of PHP objects.
+Not applicable: the `var_export()` and `eval()` round trips of PHP objects;
+`PhpDocParserTest::testDoctrine` (it checks doctrine/annotations).

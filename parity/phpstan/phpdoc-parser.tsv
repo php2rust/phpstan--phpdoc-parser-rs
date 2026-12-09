@@ -1,6 +1,6 @@
 # phpstan/phpdoc-parser at 1bc0488cf416c438c4b2194bebf57840f16c1eb6: upstream test	method	status	rust test
-tests/PHPStan/Ast/Attributes/AttributesTest.php	AttributesTest::testGetAttribute	pending	
-tests/PHPStan/Ast/Attributes/AttributesTest.php	AttributesTest::testSetAttribute	pending	
+tests/PHPStan/Ast/Attributes/AttributesTest.php	AttributesTest::testGetAttribute	ported	crates/phpdoc-parser/tests/ast/attributes/attributes_test.rs::testGetAttribute
+tests/PHPStan/Ast/Attributes/AttributesTest.php	AttributesTest::testSetAttribute	ported	crates/phpdoc-parser/tests/ast/attributes/attributes_test.rs::testSetAttribute
 tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testDontTraverseChildren	pending	
 tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testDontTraverseCurrentAndChildren	pending	
 tests/PHPStan/Ast/NodeTraverserTest.php	NodeTraverserTest::testInvalidDeepArray	pending	
@@ -17,9 +17,9 @@ tests/PHPStan/Ast/NodeVisitor/CloningVisitorTest.php	CloningVisitorTest::testVis
 tests/PHPStan/Ast/ToString/ConstExprToStringTest.php	ConstExprToStringTest::testPrinter	pending	
 tests/PHPStan/Ast/ToString/ConstExprToStringTest.php	ConstExprToStringTest::testToString	ported	crates/phpdoc-parser/tests/ast/to_string/const_expr_to_string_test.rs::testToString
 tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	PhpDocToStringTest::testFullPhpDocPrinter	pending	
-tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	PhpDocToStringTest::testFullPhpDocToString	pending	
+tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	PhpDocToStringTest::testFullPhpDocToString	ported	crates/phpdoc-parser/tests/ast/to_string/php_doc_to_string_test.rs::testFullPhpDocToString
 tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	PhpDocToStringTest::testTagValueNodePrinter	pending	
-tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	PhpDocToStringTest::testTagValueNodeToString	pending	
+tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	PhpDocToStringTest::testTagValueNodeToString	ported	crates/phpdoc-parser/tests/ast/to_string/php_doc_to_string_test.rs::testTagValueNodeToString
 tests/PHPStan/Ast/ToString/TypeToStringTest.php	TypeToStringTest::testToString	ported	crates/phpdoc-parser/tests/ast/to_string/type_to_string_test.rs::testToString
 tests/PHPStan/Ast/Type/NameNodeTest.php	NameNodeTest::testFullyQualified	ported	crates/phpdoc-parser/tests/ast/types/name_node_test.rs::testFullyQualified
 tests/PHPStan/Ast/Type/NameNodeTest.php	NameNodeTest::testRelative	ported	crates/phpdoc-parser/tests/ast/types/name_node_test.rs::testRelative
@@ -34,19 +34,19 @@ tests/PHPStan/Parser/FuzzyTest.php	FuzzyTest::testTypeParser	pending
 tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testConstantExprGrammarReadsWhatConstExprParserReads	pending	
 tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testPhpDocGrammarReadsWhatPhpDocParserReads	pending	
 tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testTypeGrammarReadsWhatTypeParserReads	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testBug132	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testCommentInsideGenericTypeIsAlwaysFlushed	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testDeepNodesLinesAndIndexes	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testDoctrine	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testLinesAndIndexes	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testNegatedAssertionToString	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testParse	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testParseTagValue	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testReturnTypeLinesAndIndexes	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testTextBetweenTagsBelongsToDescription	pending	
-tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testVerifyAttributes	pending	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testBug132	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testBug132
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testCommentInsideGenericTypeIsAlwaysFlushed	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testCommentInsideGenericTypeIsAlwaysFlushed
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testDeepNodesLinesAndIndexes	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testDeepNodesLinesAndIndexes
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testDoctrine	n/a: checks doctrine/annotations' DocParser, not this package	
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testLinesAndIndexes	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testLinesAndIndexes
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testNegatedAssertionToString	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testNegatedAssertionToString
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testParse	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testParse
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testParseTagValue	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testParseTagValue
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testReturnTypeLinesAndIndexes	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testReturnTypeLinesAndIndexes
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testTextBetweenTagsBelongsToDescription	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testTextBetweenTagsBelongsToDescription
+tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testVerifyAttributes	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testVerifyAttributes
 tests/PHPStan/Parser/TokenIteratorTest.php	TokenIteratorTest::testCurrentTokenOffset	ported	crates/phpdoc-parser/tests/parser/token_iterator_test.rs::testCurrentTokenOffset
-tests/PHPStan/Parser/TokenIteratorTest.php	TokenIteratorTest::testGetDetectedNewline	pending	
+tests/PHPStan/Parser/TokenIteratorTest.php	TokenIteratorTest::testGetDetectedNewline	ported	crates/phpdoc-parser/tests/parser/token_iterator_test.rs::testGetDetectedNewline
 tests/PHPStan/Parser/TypeParserTest.php	TypeParserTest::testLinesAndIndexes	ported	crates/phpdoc-parser/tests/parser/type_parser_test.rs::testLinesAndIndexes
 tests/PHPStan/Parser/TypeParserTest.php	TypeParserTest::testParse	ported	crates/phpdoc-parser/tests/parser/type_parser_test.rs::testParse
 tests/PHPStan/Parser/TypeParserTest.php	TypeParserTest::testVerifyAttributes	ported	crates/phpdoc-parser/tests/parser/type_parser_test.rs::testVerifyAttributes

@@ -79,6 +79,12 @@ impl From<Vec<Comment>> for AttributeValue {
 pub struct Attributes(Vec<(String, AttributeValue)>);
 
 impl Attributes {
+    /// No attributes.
+    #[must_use]
+    pub const fn new() -> Self {
+        Self(Vec::new())
+    }
+
     /// `setAttribute($key, $value)`: `None` (PHP's `null`) removes the key.
     pub fn set(&mut self, key: &str, value: Option<AttributeValue>) {
         let slot = self.0.iter().position(|(k, _)| k == key);

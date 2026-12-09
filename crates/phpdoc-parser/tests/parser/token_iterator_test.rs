@@ -1,11 +1,36 @@
-//! Port of `TokenIteratorTest`. `testGetDetectedNewline` waits for the
-//! `PhpDocParser` port.
+//! Port of `TokenIteratorTest`. The rows of `dataGetDetectedNewline` are
+//! recorded (`tests/data/php_doc_parser.json`, section `detected_newline`).
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Parser/TokenIteratorTest.php
 
 use phpdoc_parser::ParserConfig;
 use phpdoc_parser::lexer::{Lexer, TokenKind};
-use phpdoc_parser::parser::TokenIterator;
+use phpdoc_parser::parser::{ConstExprParser, PhpDocParser, TokenIterator, TypeParser};
+
+use crate::common::{PHP_DOC_PARSER, rows};
+
+#[test]
+fn testGetDetectedNewline() {
+    let mut failures = Vec::new();
+    for row in rows(&PHP_DOC_PARSER, "detected_newline") {
+        let config = ParserConfig::default();
+        let lexer = Lexer::new(config);
+        let mut tokens =
+            TokenIterator::new(lexer.tokenize(row["input"].as_str().expect("input")), 0);
+        let const_expr_parser = ConstExprParser::new(config);
+        let type_parser = TypeParser::new(config, const_expr_parser.clone());
+        let php_doc_parser = PhpDocParser::new(config, type_parser, const_expr_parser);
+        php_doc_parser.parse(&mut tokens).expect("parses");
+        if row["expected"].as_str() != tokens.get_detected_newline() {
+            failures.push(format!(
+                "{}: {:?}",
+                row["name"],
+                tokens.get_detected_newline()
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{failures:#?}");
+}
 
 #[test]
 fn testCurrentTokenOffset() {

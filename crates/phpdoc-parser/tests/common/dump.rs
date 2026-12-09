@@ -6,10 +6,16 @@ use std::fmt::Write as _;
 use std::str;
 
 use phpdoc_parser::ast::const_expr::{ConstExprArrayItemNode, ConstExprNode};
-use phpdoc_parser::ast::php_doc::TemplateTagValueNode;
+use phpdoc_parser::ast::php_doc::doctrine::{
+    DoctrineAnnotation, DoctrineArrayItem, DoctrineArrayKey, DoctrineValue,
+};
+use phpdoc_parser::ast::php_doc::{
+    MethodTagValueParameterNode, PhpDocChildNode, PhpDocNode, PhpDocTagNode, PhpDocTagValueNode,
+    TemplateTagValueNode,
+};
 use phpdoc_parser::ast::types::{
     ArrayShapeItemKey, ArrayShapeItemNode, ArrayShapeUnsealedTypeNode, CallableTypeParameterNode,
-    ObjectShapeItemKey, ObjectShapeItemNode, TypeNode,
+    GenericTypeNode, IdentifierTypeNode, ObjectShapeItemKey, ObjectShapeItemNode, TypeNode,
 };
 use phpdoc_parser::ast::{AttributeValue, Attributes, Node};
 use serde_json::{Map, Value, json};
@@ -224,4 +230,184 @@ pub fn r#type(t: &TypeNode) -> Value {
         TypeNode::This(_) => json!({}),
     };
     node(class, t, props)
+}
+
+fn generic(t: &GenericTypeNode) -> Value {
+    r#type(&TypeNode::Generic(t.clone()))
+}
+
+fn identifier(t: &IdentifierTypeNode) -> Value {
+    r#type(&TypeNode::Identifier(t.clone()))
+}
+
+fn doctrine_value(v: &DoctrineValue) -> Value {
+    match v {
+        DoctrineValue::Annotation(a) => doctrine_annotation(a),
+        DoctrineValue::Identifier(i) => identifier(i),
+        DoctrineValue::Array(a) => node(
+            "DoctrineArray",
+            a,
+            json!({"items": a.items.iter().map(doctrine_array_item).collect::<Vec<_>>()}),
+        ),
+        DoctrineValue::ConstExpr(c) => const_expr(c),
+    }
+}
+
+fn doctrine_array_item(item: &DoctrineArrayItem) -> Value {
+    let key = item.key.as_ref().map_or(Value::Null, |key| match key {
+        DoctrineArrayKey::Identifier(i) => identifier(i),
+        DoctrineArrayKey::ConstExpr(c) => const_expr(c),
+    });
+    node(
+        "DoctrineArrayItem",
+        item,
+        json!({"key": key, "value": doctrine_value(&item.value)}),
+    )
+}
+
+fn doctrine_annotation(a: &DoctrineAnnotation) -> Value {
+    let arguments: Vec<_> = a
+        .arguments
+        .iter()
+        .map(|arg| {
+            node(
+                "DoctrineArgument",
+                arg,
+                json!({"key": opt(arg.key.as_ref(), identifier), "value": doctrine_value(&arg.value)}),
+            )
+        })
+        .collect();
+    node(
+        "DoctrineAnnotation",
+        a,
+        json!({"name": a.name, "arguments": arguments}),
+    )
+}
+
+fn method_parameter(p: &MethodTagValueParameterNode) -> Value {
+    node(
+        "MethodTagValueParameterNode",
+        p,
+        json!({
+            "type": opt(p.r#type.as_ref(), r#type),
+            "isReference": p.is_reference,
+            "isVariadic": p.is_variadic,
+            "parameterName": p.parameter_name,
+            "defaultValue": opt(p.default_value.as_ref(), const_expr),
+        }),
+    )
+}
+
+/// A tag value.
+pub fn tag_value(v: &PhpDocTagValueNode) -> Value {
+    use PhpDocTagValueNode as V;
+    let props = match v {
+        V::AssertMethod(x) => json!({
+            "type": r#type(&x.r#type), "parameter": x.parameter, "method": x.method,
+            "isNegated": x.is_negated, "isEquality": x.is_equality, "description": x.description,
+        }),
+        V::AssertProperty(x) => json!({
+            "type": r#type(&x.r#type), "parameter": x.parameter, "property": x.property,
+            "isNegated": x.is_negated, "isEquality": x.is_equality, "description": x.description,
+        }),
+        V::Assert(x) => json!({
+            "type": r#type(&x.r#type), "parameter": x.parameter,
+            "isNegated": x.is_negated, "isEquality": x.is_equality, "description": x.description,
+        }),
+        V::Deprecated(x) => json!({"description": x.description}),
+        V::Doctrine(x) => json!({
+            "annotation": doctrine_annotation(&x.annotation), "description": x.description,
+        }),
+        V::Extends(x) => json!({"type": generic(&x.r#type), "description": x.description}),
+        V::Implements(x) => json!({"type": generic(&x.r#type), "description": x.description}),
+        V::Uses(x) => json!({"type": generic(&x.r#type), "description": x.description}),
+        V::Generic(x) => json!({"value": x.value}),
+        V::Invalid(x) => json!({"value": x.value, "exception": x.exception().get_message()}),
+        V::Method(x) => json!({
+            "isStatic": x.is_static,
+            "returnType": opt(x.return_type.as_ref(), r#type),
+            "methodName": x.method_name,
+            "templateTypes": x.template_types.iter().map(template).collect::<Vec<_>>(),
+            "parameters": x.parameters.iter().map(method_parameter).collect::<Vec<_>>(),
+            "description": x.description,
+        }),
+        V::Mixin(x) => json!({"type": r#type(&x.r#type), "description": x.description}),
+        V::RequireExtends(x) => json!({"type": r#type(&x.r#type), "description": x.description}),
+        V::RequireImplements(x) => {
+            json!({"type": r#type(&x.r#type), "description": x.description})
+        }
+        V::Return(x) => json!({"type": r#type(&x.r#type), "description": x.description}),
+        V::Sealed(x) => json!({"type": r#type(&x.r#type), "description": x.description}),
+        V::SelfOut(x) => json!({"type": r#type(&x.r#type), "description": x.description}),
+        V::Throws(x) => json!({"type": r#type(&x.r#type), "description": x.description}),
+        V::ParamClosureThis(x) => json!({
+            "type": r#type(&x.r#type), "parameterName": x.parameter_name, "description": x.description,
+        }),
+        V::ParamOut(x) => json!({
+            "type": r#type(&x.r#type), "parameterName": x.parameter_name, "description": x.description,
+        }),
+        V::Property(x) => json!({
+            "type": r#type(&x.r#type), "propertyName": x.property_name, "description": x.description,
+        }),
+        V::ParamImmediatelyInvokedCallable(x) => {
+            json!({"parameterName": x.parameter_name, "description": x.description})
+        }
+        V::ParamLaterInvokedCallable(x) => {
+            json!({"parameterName": x.parameter_name, "description": x.description})
+        }
+        V::PureUnlessCallableIsImpure(x) => {
+            json!({"parameterName": x.parameter_name, "description": x.description})
+        }
+        V::PureUnlessParameterIsPassed(x) => {
+            json!({"parameterName": x.parameter_name, "description": x.description})
+        }
+        V::Param(x) => json!({
+            "type": r#type(&x.r#type), "isReference": x.is_reference, "isVariadic": x.is_variadic,
+            "parameterName": x.parameter_name, "description": x.description,
+        }),
+        V::TypelessParam(x) => json!({
+            "isReference": x.is_reference, "isVariadic": x.is_variadic,
+            "parameterName": x.parameter_name, "description": x.description,
+        }),
+        V::Template(x) => return template(x),
+        V::TypeAliasImport(x) => json!({
+            "importedAlias": x.imported_alias, "importedFrom": r#type(&x.imported_from),
+            "importedAs": x.imported_as,
+        }),
+        V::TypeAlias(x) => json!({
+            "alias": x.alias,
+            "templateTypes": x.template_types.iter().map(template).collect::<Vec<_>>(),
+            "type": r#type(&x.r#type),
+        }),
+        V::Var(x) => json!({
+            "type": r#type(&x.r#type), "variableName": x.variable_name, "description": x.description,
+        }),
+    };
+    node(v.class_name(), v, props)
+}
+
+/// A PHPDoc child: a tag or text.
+pub fn child(c: &PhpDocChildNode) -> Value {
+    match c {
+        PhpDocChildNode::Tag(t) => tag(t),
+        PhpDocChildNode::Text(t) => node("PhpDocTextNode", t, json!({"text": t.text})),
+    }
+}
+
+/// A tag.
+pub fn tag(t: &PhpDocTagNode) -> Value {
+    node(
+        "PhpDocTagNode",
+        t,
+        json!({"name": t.name, "value": tag_value(&t.value)}),
+    )
+}
+
+/// A whole PHPDoc.
+pub fn php_doc(d: &PhpDocNode) -> Value {
+    node(
+        "PhpDocNode",
+        d,
+        json!({"children": d.children.iter().map(child).collect::<Vec<_>>()}),
+    )
 }
