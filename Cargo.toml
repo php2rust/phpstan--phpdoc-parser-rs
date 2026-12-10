@@ -10,8 +10,8 @@ resolver = "3"
 # in code. To work on several repositories, override a git source with a
 # local path in an uncommitted .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "d43c8bc0bde10cfc60748ec818f93d78e7cb97e3" }
-php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "d43c8bc0bde10cfc60748ec818f93d78e7cb97e3" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "69f64a930d9f5b473893ce6e0006012a23f39c55" }
+php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "69f64a930d9f5b473893ce6e0006012a23f39c55" }
 rstest = { version = "0.28.0", default-features = false }
 serde_json = "1.0.154"
 
