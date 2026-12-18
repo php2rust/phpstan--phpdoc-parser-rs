@@ -6,8 +6,7 @@
 //! Row 125 of `provideParseData` is skipped: its input is not UTF-8
 //! (`"?\t\xa009"`), and the port reads PHPDocs as `&str`.
 //!
-//! Not ported yet: the reprint through the Printer in `testParse`; the
-//! `var_export()` and `eval()` round trips have no Rust counterpart.
+//! The `var_export()` and `eval()` round trips have no Rust counterpart.
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Parser/TypeParserTest.php
 
@@ -16,6 +15,7 @@ use phpdoc_parser::ast::Attribute;
 use phpdoc_parser::ast::types::TypeNode;
 use phpdoc_parser::lexer::Lexer;
 use phpdoc_parser::parser::{ConstExprParser, ParserException, TokenIterator, TypeParser};
+use phpdoc_parser::printer::Printer;
 use serde_json::Value;
 
 use crate::common::{Keep, TYPE_PARSER, dump, nodes, rows, strip};
@@ -64,11 +64,20 @@ fn check_result(
 
 /// `assertPrintedNodeViaToString()`.
 fn assert_printed_node_via_to_string(name: &Value, node: &TypeNode, failures: &mut Vec<String>) {
+    assert_printed_node(name, node, &node.to_string(), failures);
+}
+
+/// `assertPrintedNodeViaPrinter()`.
+fn assert_printed_node_via_printer(name: &Value, node: &TypeNode, failures: &mut Vec<String>) {
+    assert_printed_node(name, node, &Printer::new().print(node), failures);
+}
+
+/// `assertPrintedNode()`.
+fn assert_printed_node(name: &Value, node: &TypeNode, printed: &str, failures: &mut Vec<String>) {
     let parser = type_parser(ParserConfig::default());
-    let printed = node.to_string();
     match parse(&parser, &printed).0 {
         Ok(again) => {
-            if again.to_string() != printed || dump::r#type(&again) != dump::r#type(node) {
+            if again.to_string() != node.to_string() || dump::r#type(&again) != dump::r#type(node) {
                 failures.push(format!("{name}: reparsed {printed} as {again}"));
             }
         }
@@ -113,6 +122,7 @@ fn testParse() {
             continue;
         }
         assert_printed_node_via_to_string(name, &node, &mut failures);
+        assert_printed_node_via_printer(name, &node, &mut failures);
     }
     assert!(
         failures.is_empty(),
