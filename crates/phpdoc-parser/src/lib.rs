@@ -11,7 +11,7 @@
 pub mod ast;
 pub mod lexer;
 pub mod parser;
-pub mod printer;
 mod parser_config;
+pub mod printer;
 
 pub use parser_config::ParserConfig;

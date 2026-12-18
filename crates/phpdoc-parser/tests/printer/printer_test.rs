@@ -284,8 +284,10 @@ fn visitor(label: &str, args: &[String]) -> Box<dyn NodeVisitor> {
         }),
         "prependItemsWithCommentsToMultilineArrayShape" => change(|node| {
             if let AnyNode::ArrayShapeNode(node) = node {
-                node.items
-                    .insert(0, with_comment(shape_item(Some("a"), "int"), "// first item"));
+                node.items.insert(
+                    0,
+                    with_comment(shape_item(Some("a"), "int"), "// first item"),
+                );
             }
         }),
         "changeCommentOnArrayShapeItem" => change(|node| {
@@ -478,9 +480,11 @@ fn visitor(label: &str, args: &[String]) -> Box<dyn NodeVisitor> {
         "line 1990" => Box::new(EnterNode(|node: &mut AnyNode| {
             if let AnyNode::ArrayTypeNode(_) = node {
                 return Visit::Replace(
-                    GenericTypeNode::new(ident("array"), vec![ident("int")], vec![
-                        Variance::Invariant,
-                    ])
+                    GenericTypeNode::new(
+                        ident("array"),
+                        vec![ident("int")],
+                        vec![Variance::Invariant],
+                    )
                     .into(),
                 );
             }
@@ -681,7 +685,10 @@ fn visitor(label: &str, args: &[String]) -> Box<dyn NodeVisitor> {
             if let AnyNode::CallableTypeNode(node) = node {
                 node.parameters.insert(
                     0,
-                    with_comment(callable_parameter("Foo", "$foo"), "// never pet a burning dog"),
+                    with_comment(
+                        callable_parameter("Foo", "$foo"),
+                        "// never pet a burning dog",
+                    ),
                 );
             }
         }),
@@ -809,10 +816,8 @@ fn testPrintFormatPreserving() {
                 .map(|a| a.as_str().expect("arg").to_owned())
                 .collect();
             let mut visitor = visitor(label, &args);
-            let (actual, new_node) = print_changed(
-                row["input"].as_str().expect("input"),
-                visitor.as_mut(),
-            );
+            let (actual, new_node) =
+                print_changed(row["input"].as_str().expect("input"), visitor.as_mut());
             if row["expected"] != actual.as_str() {
                 return Some(format!(
                     "{} ({label}): expected\n{}\ngot\n{actual}",
@@ -885,13 +890,16 @@ fn testPrintFormatPreservingNameNodes() {
         AnyNode::IdentifierTypeNode(node) if node.name == "Foo" => {
             Visit::Replace(FullyQualifiedNameNode::new("Some\\Foo").into())
         }
-        AnyNode::IdentifierTypeNode(node) if node.name == "Some\\Bar" => {
-            Visit::Replace(RelativeNameNode::new("Bar").expect("a relative name").into())
-        }
+        AnyNode::IdentifierTypeNode(node) if node.name == "Some\\Bar" => Visit::Replace(
+            RelativeNameNode::new("Bar")
+                .expect("a relative name")
+                .into(),
+        ),
         _ => Visit::Keep,
     });
 
-    let php_doc = "/**\n * @param  Foo<int,  Some\\Bar>  $a  description\n * @return array<Foo|null>\n */";
+    let php_doc =
+        "/**\n * @param  Foo<int,  Some\\Bar>  $a  description\n * @return array<Foo|null>\n */";
     let expected = "/**\n * @param  \\Some\\Foo<int,  Bar>  $a  description\n * @return array<\\Some\\Foo|null>\n */";
 
     assert_eq!(expected, print_changed(php_doc, &mut visitor).0);
@@ -915,4 +923,3 @@ fn testPrintPhpDocNode() {
         );
     }
 }
-

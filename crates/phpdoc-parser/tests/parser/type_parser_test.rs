@@ -75,7 +75,7 @@ fn assert_printed_node_via_printer(name: &Value, node: &TypeNode, failures: &mut
 /// `assertPrintedNode()`.
 fn assert_printed_node(name: &Value, node: &TypeNode, printed: &str, failures: &mut Vec<String>) {
     let parser = type_parser(ParserConfig::default());
-    match parse(&parser, &printed).0 {
+    match parse(&parser, printed).0 {
         Ok(again) => {
             if again.to_string() != node.to_string() || dump::r#type(&again) != dump::r#type(node) {
                 failures.push(format!("{name}: reparsed {printed} as {again}"));

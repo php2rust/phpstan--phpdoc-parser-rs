@@ -74,12 +74,36 @@ fn testModifying() {
 
     // first visitor changes the node, second verifies the change
     let mut visitor1 = NodeVisitorForTesting::new(vec![
-        ("beforeTraverse", nodes(&[]), Return::Nodes(vec![str1_node.clone()])),
-        ("enterNode", node(str1_node.clone()), visit(Visit::Replace(print_node.clone()))),
-        ("enterNode", node(str1_node.clone()), visit(Visit::Replace(str2_node.clone()))),
-        ("leaveNode", node(str2_node.clone()), visit(Visit::Replace(str1_node.clone()))),
-        ("leaveNode", node(print_node.clone()), visit(Visit::Replace(str1_node.clone()))),
-        ("afterTraverse", nodes(slice::from_ref(&str1_node)), Return::Nodes(vec![])),
+        (
+            "beforeTraverse",
+            nodes(&[]),
+            Return::Nodes(vec![str1_node.clone()]),
+        ),
+        (
+            "enterNode",
+            node(str1_node.clone()),
+            visit(Visit::Replace(print_node.clone())),
+        ),
+        (
+            "enterNode",
+            node(str1_node.clone()),
+            visit(Visit::Replace(str2_node.clone())),
+        ),
+        (
+            "leaveNode",
+            node(str2_node.clone()),
+            visit(Visit::Replace(str1_node.clone())),
+        ),
+        (
+            "leaveNode",
+            node(print_node.clone()),
+            visit(Visit::Replace(str1_node.clone())),
+        ),
+        (
+            "afterTraverse",
+            nodes(slice::from_ref(&str1_node)),
+            Return::Nodes(vec![]),
+        ),
     ]);
     let mut visitor2 = NodeVisitorForTesting::new(vec![]);
 
@@ -262,7 +286,11 @@ fn testDontTraverseCurrentAndChildren() {
             node(mul_node.clone()),
             visit(Visit::DontTraverseCurrentAndChildren),
         ),
-        ("leaveNode", node(mul_node.clone()), visit(Visit::Replace(div_node.clone()))),
+        (
+            "leaveNode",
+            node(mul_node.clone()),
+            visit(Visit::Replace(div_node.clone())),
+        ),
     ]);
     let mut visitor2 = NodeVisitorForTesting::new(vec![]);
 
@@ -301,6 +329,7 @@ fn testDontTraverseCurrentAndChildren() {
 }
 
 #[test]
+#[expect(clippy::too_many_lines, reason = "upstream's five cases in one test")]
 fn testStopTraversal() {
     let var_node1 = identifier("a");
     let var_node2 = identifier("b");
@@ -391,8 +420,16 @@ fn testStopTraversal() {
 
     // Check that pending array modifications are still carried out
     let mut visitor = NodeVisitorForTesting::new(vec![
-        ("leaveNode", node(mul_node.clone()), visit(Visit::RemoveNode)),
-        ("enterNode", node(print_node.clone()), visit(Visit::StopTraversal)),
+        (
+            "leaveNode",
+            node(mul_node.clone()),
+            visit(Visit::RemoveNode),
+        ),
+        (
+            "enterNode",
+            node(print_node.clone()),
+            visit(Visit::StopTraversal),
+        ),
     ]);
     let result = NodeTraverser::new(vec![&mut visitor]).traverse(nodes_.clone());
     assert_eq!(Ok(vec![print_node.clone()]), result);
@@ -415,7 +452,11 @@ fn testStopTraversal() {
 #[test]
 fn testNoCloneNodes() {
     let nodes_: Vec<AnyNode> = vec![
-        UnionTypeNode::new(vec![TypeNode::identifier("Foo"), TypeNode::identifier("Bar")]).into(),
+        UnionTypeNode::new(vec![
+            TypeNode::identifier("Foo"),
+            TypeNode::identifier("Bar"),
+        ])
+        .into(),
     ];
     let expected = nodes_.clone();
     let buffer = nodes_.as_ptr();

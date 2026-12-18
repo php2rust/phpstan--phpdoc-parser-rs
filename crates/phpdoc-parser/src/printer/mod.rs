@@ -15,9 +15,8 @@ use std::mem;
 
 pub use differ::{DiffElem, DiffType, Differ};
 
-use crate::ast::php_doc::php_trim;
 use crate::ast::php_doc::{
-    MethodTagValueParameterNode, PhpDocNode, PhpDocTagValueNode, TemplateTagValueNode,
+    MethodTagValueParameterNode, PhpDocNode, PhpDocTagValueNode, TemplateTagValueNode, php_trim,
 };
 use crate::ast::types::{
     ArrayShapeItemNode, CallableTypeParameterNode, NameNode, ObjectShapeItemNode, TypeNode,
@@ -51,7 +50,9 @@ fn list_insertion(map_key: &str) -> Option<&'static str> {
 
 /// `$emptyListInsertionMap`: `[$find, $extraLeft, $extraRight]` for adding
 /// to an empty list.
-fn empty_list_insertion(map_key: &str) -> Option<(Option<&'static str>, &'static str, &'static str)> {
+fn empty_list_insertion(
+    map_key: &str,
+) -> Option<(Option<&'static str>, &'static str, &'static str)> {
     Some(match map_key {
         "CallableTypeNode->parameters" | "DoctrineAnnotation->arguments" => (Some("("), "", ""),
         "ArrayShapeNode->items" | "ObjectShapeNode->items" | "DoctrineArray->items" => {
@@ -153,7 +154,9 @@ fn content_between(
     start_pos: usize,
     end_pos: usize,
 ) -> Result<String, LogicException> {
-    tokens.get_content_between(start_pos, end_pos).ok_or_else(logic_exception)
+    tokens
+        .get_content_between(start_pos, end_pos)
+        .ok_or_else(logic_exception)
 }
 
 /// `getDetectedNewline() ?? "\n"`.
@@ -181,7 +184,8 @@ impl Printer {
         original_tokens: &TokenIterator,
     ) -> Result<String, LogicException> {
         let line_start = mem::replace(&mut self.line_start, detect_line_start(original_tokens));
-        let result = self.print_format_preserving_with_line_start(node, original_node, original_tokens);
+        let result =
+            self.print_format_preserving_with_line_start(node, original_node, original_tokens);
         self.line_start = line_start;
         result
     }
@@ -194,8 +198,11 @@ impl Printer {
     ) -> Result<String, LogicException> {
         let mut token_index = 0;
         let nodes: Vec<AnyNodeRef<'_>> = node.children.iter().map(AnyNodeRef::from).collect();
-        let original_nodes: Vec<AnyNodeRef<'_>> =
-            original_node.children.iter().map(AnyNodeRef::from).collect();
+        let original_nodes: Vec<AnyNodeRef<'_>> = original_node
+            .children
+            .iter()
+            .map(AnyNodeRef::from)
+            .collect();
         let result = self.print_array_format_preserving(
             &nodes,
             &original_nodes,
@@ -206,7 +213,11 @@ impl Printer {
         )?;
         if let Some(result) = result {
             return Ok(result
-                + &content_between(original_tokens, token_index, original_tokens.get_token_count())?);
+                + &content_between(
+                    original_tokens,
+                    token_index,
+                    original_tokens.get_token_count(),
+                )?);
         }
         Ok(self.print(node))
     }
@@ -271,7 +282,10 @@ impl Printer {
             .default_value
             .as_ref()
             .map_or_else(String::new, |d| format!(" = {}", self.print(d)));
-        format!("{type}{is_reference}{is_variadic}{}{default}", node.parameter_name)
+        format!(
+            "{type}{is_reference}{is_variadic}{}{default}",
+            node.parameter_name
+        )
     }
 
     fn print_callable_parameter(&self, node: &CallableTypeParameterNode) -> String {
@@ -279,7 +293,11 @@ impl Printer {
         let is_reference = if node.is_reference { "&" } else { "" };
         let is_variadic = if node.is_variadic { "..." } else { "" };
         let is_optional = if node.is_optional { "=" } else { "" };
-        php_trim(&format!("{type}{is_reference}{is_variadic}{}", node.parameter_name)).to_owned()
+        php_trim(&format!(
+            "{type}{is_reference}{is_variadic}{}",
+            node.parameter_name
+        ))
+        .to_owned()
             + is_optional
     }
 
@@ -346,16 +364,12 @@ impl Printer {
                 node.parameter,
                 node.description
             )),
-            AnyNodeRef::ExtendsTagValueNode(node) => trim(format!(
-                "{} {}",
-                self.print(&node.r#type),
-                node.description
-            )),
-            AnyNodeRef::ImplementsTagValueNode(node) => trim(format!(
-                "{} {}",
-                self.print(&node.r#type),
-                node.description
-            )),
+            AnyNodeRef::ExtendsTagValueNode(node) => {
+                trim(format!("{} {}", self.print(&node.r#type), node.description))
+            }
+            AnyNodeRef::ImplementsTagValueNode(node) => {
+                trim(format!("{} {}", self.print(&node.r#type), node.description))
+            }
             AnyNodeRef::MethodTagValueNode(node) => {
                 let r#static = if node.is_static { "static " } else { "" };
                 let return_type = node
@@ -383,18 +397,26 @@ impl Printer {
                     node.method_name
                 )
             }
-            AnyNodeRef::MixinTagValueNode(node) => {
-                trim(format!("{} {}", self.print_type(&node.r#type), node.description))
-            }
-            AnyNodeRef::RequireExtendsTagValueNode(node) => {
-                trim(format!("{} {}", self.print_type(&node.r#type), node.description))
-            }
-            AnyNodeRef::RequireImplementsTagValueNode(node) => {
-                trim(format!("{} {}", self.print_type(&node.r#type), node.description))
-            }
-            AnyNodeRef::SealedTagValueNode(node) => {
-                trim(format!("{} {}", self.print_type(&node.r#type), node.description))
-            }
+            AnyNodeRef::MixinTagValueNode(node) => trim(format!(
+                "{} {}",
+                self.print_type(&node.r#type),
+                node.description
+            )),
+            AnyNodeRef::RequireExtendsTagValueNode(node) => trim(format!(
+                "{} {}",
+                self.print_type(&node.r#type),
+                node.description
+            )),
+            AnyNodeRef::RequireImplementsTagValueNode(node) => trim(format!(
+                "{} {}",
+                self.print_type(&node.r#type),
+                node.description
+            )),
+            AnyNodeRef::SealedTagValueNode(node) => trim(format!(
+                "{} {}",
+                self.print_type(&node.r#type),
+                node.description
+            )),
             AnyNodeRef::ParamOutTagValueNode(node) => trim(format!(
                 "{} {} {}",
                 self.print_type(&node.r#type),
@@ -431,12 +453,16 @@ impl Printer {
                 node.property_name,
                 node.description
             )),
-            AnyNodeRef::ReturnTagValueNode(node) => {
-                trim(format!("{} {}", self.print_type(&node.r#type), node.description))
-            }
-            AnyNodeRef::SelfOutTagValueNode(node) => {
-                trim(format!("{} {}", self.print_type(&node.r#type), node.description))
-            }
+            AnyNodeRef::ReturnTagValueNode(node) => trim(format!(
+                "{} {}",
+                self.print_type(&node.r#type),
+                node.description
+            )),
+            AnyNodeRef::SelfOutTagValueNode(node) => trim(format!(
+                "{} {}",
+                self.print_type(&node.r#type),
+                node.description
+            )),
             AnyNodeRef::TemplateTagValueNode(node) => {
                 let upper_bound = node
                     .bound
@@ -455,9 +481,11 @@ impl Printer {
                     node.name, node.description
                 ))
             }
-            AnyNodeRef::ThrowsTagValueNode(node) => {
-                trim(format!("{} {}", self.print_type(&node.r#type), node.description))
-            }
+            AnyNodeRef::ThrowsTagValueNode(node) => trim(format!(
+                "{} {}",
+                self.print_type(&node.r#type),
+                node.description
+            )),
             AnyNodeRef::TypeAliasImportTagValueNode(node) => trim(format!(
                 "{} from {}{}",
                 node.imported_alias,
@@ -478,11 +506,9 @@ impl Printer {
                     self.print_type(&node.r#type)
                 ))
             }
-            AnyNodeRef::UsesTagValueNode(node) => trim(format!(
-                "{} {}",
-                self.print(&node.r#type),
-                node.description
-            )),
+            AnyNodeRef::UsesTagValueNode(node) => {
+                trim(format!("{} {}", self.print(&node.r#type), node.description))
+            }
             AnyNodeRef::VarTagValueNode(node) => trim(format!(
                 "{} {}",
                 self.print_type(&node.r#type),
@@ -511,7 +537,9 @@ impl Printer {
                 }
                 format!("{}{{{}}}", node.kind.as_str(), items.join(", "))
             }
-            AnyNodeRef::ArrayTypeNode(node) => format!("{}[]", self.print_offset_access_type(&node.r#type)),
+            AnyNodeRef::ArrayTypeNode(node) => {
+                format!("{}[]", self.print_offset_access_type(&node.r#type))
+            }
             AnyNodeRef::CallableTypeNode(node) => {
                 let return_type = if matches!(
                     *node.return_type,
@@ -560,14 +588,23 @@ impl Printer {
                     .iter()
                     .enumerate()
                     .map(|(index, r#type)| {
-                        match node.variances.get(index).copied().unwrap_or(Variance::Invariant) {
+                        match node
+                            .variances
+                            .get(index)
+                            .copied()
+                            .unwrap_or(Variance::Invariant)
+                        {
                             Variance::Invariant => self.print_type(r#type),
                             Variance::Bivariant => "*".to_owned(),
                             variance => format!("{} {}", variance.as_str(), self.print(r#type)),
                         }
                     })
                     .collect();
-                format!("{}<{}>", self.print_type(&node.r#type), generic_types.join(", "))
+                format!(
+                    "{}<{}>",
+                    self.print_type(&node.r#type),
+                    generic_types.join(", ")
+                )
             }
             AnyNodeRef::IdentifierTypeNode(node) => node.name.clone(),
             AnyNodeRef::TemplateDeclarationTypeNode(node) => {
@@ -667,8 +704,9 @@ impl Printer {
         let map_key = format!("{parent_node_class}->{sub_node_name}");
         let mut insert_str = list_insertion(&map_key).map(str::to_owned);
         let parentheses_list = parentheses_list(&map_key);
-        let in_parentheses_list =
-            |node: AnyNodeRef<'_>| parentheses_list.is_some_and(|l| l.contains(&node.short_class_name()));
+        let in_parentheses_list = |node: AnyNodeRef<'_>| {
+            parentheses_list.is_some_and(|l| l.contains(&node.short_class_name()))
+        };
         let mut result = String::new();
         let mut before_first_keep_or_replace = true;
         let mut skip_removed_node = false;
@@ -680,7 +718,8 @@ impl Printer {
             is_multiline(*token_index, original_nodes, original_tokens)?;
 
         if insert_str.as_deref() == Some("\n * ") {
-            if let Some((before, after)) = detect_last_child_indent(original_nodes, original_tokens) {
+            if let Some((before, after)) = detect_last_child_indent(original_nodes, original_tokens)
+            {
                 before_asterisk_indent = before;
                 after_asterisk_indent = after;
             }
@@ -730,7 +769,8 @@ impl Printer {
                                 result += &line_break;
                             }
                         }
-                        let printed = self.print_node_format_preserving(delayed_add_node, original_tokens)?;
+                        let printed =
+                            self.print_node_format_preserving(delayed_add_node, original_tokens)?;
                         result = append_node(result, &printed, &after_asterisk_indent);
                         if parentheses_needed {
                             result.push(')');
@@ -824,14 +864,17 @@ impl Printer {
                         if map_key == "PhpDocNode->children" {
                             // the line of the removed child is dropped, the next child keeps its own line
                             let tokens = original_tokens.get_tokens();
-                            for token in tokens.get(*token_index..item_start_pos).unwrap_or_default() {
+                            for token in
+                                tokens.get(*token_index..item_start_pos).unwrap_or_default()
+                            {
                                 if token.kind == TokenKind::PhpdocEol {
                                     break;
                                 }
                                 result += &token.value;
                             }
                         } else {
-                            result += &content_between(original_tokens, *token_index, item_start_pos)?;
+                            result +=
+                                &content_between(original_tokens, *token_index, item_start_pos)?;
                             skip_removed_node = true;
                         }
                     }
@@ -865,7 +908,8 @@ impl Printer {
                         result += &line_break;
                     }
                 }
-                let printed = self.print_node_format_preserving(delayed_add_node, original_tokens)?;
+                let printed =
+                    self.print_node_format_preserving(delayed_add_node, original_tokens)?;
                 result = append_node(result, &printed, &after_asterisk_indent);
             }
             result += extra_right;
@@ -896,7 +940,9 @@ impl Printer {
         let mut result = String::new();
         let mut pos = start_pos;
         let original_props = original_node.props();
-        for ((sub_node_name, sub_node), (_, orig_sub_node)) in node.props().into_iter().zip(original_props) {
+        for ((sub_node_name, sub_node), (_, orig_sub_node)) in
+            node.props().into_iter().zip(original_props)
+        {
             match (sub_node, orig_sub_node) {
                 (Prop::Scalar(sub_node), Prop::Scalar(orig_sub_node)) => {
                     if sub_node == orig_sub_node {
@@ -906,7 +952,8 @@ impl Printer {
                     if let (AnyNodeRef::PhpDocTagNode(tag), AnyNodeRef::PhpDocTagNode(original_tag)) =
                         (node, original_node)
                         && sub_node_name == "name"
-                        && content_between(original_tokens, start_pos, start_pos + 1)? == original_tag.name
+                        && content_between(original_tokens, start_pos, start_pos + 1)?
+                            == original_tag.name
                     {
                         // the tag name is the first token of the tag; keep the format of the value
                         result += &tag.name;
@@ -1077,7 +1124,10 @@ impl Printer {
 /// asterisk.
 fn append_node(mut result: String, printed_node: &str, after_asterisk_indent: &str) -> String {
     let line_start = format!("*{after_asterisk_indent}");
-    if !printed_node.is_empty() || after_asterisk_indent.is_empty() || !result.ends_with(&line_start) {
+    if !printed_node.is_empty()
+        || after_asterisk_indent.is_empty()
+        || !result.ends_with(&line_start)
+    {
         result += printed_node;
         return result;
     }
@@ -1085,7 +1135,11 @@ fn append_node(mut result: String, printed_node: &str, after_asterisk_indent: &s
     result
 }
 
-fn print_comments(comments: &[Comment], before_asterisk_indent: &str, after_asterisk_indent: &str) -> String {
+fn print_comments(
+    comments: &[Comment],
+    before_asterisk_indent: &str,
+    after_asterisk_indent: &str,
+) -> String {
     let separator = format!("\n{before_asterisk_indent}*{after_asterisk_indent}");
     comments
         .iter()
@@ -1225,4 +1279,3 @@ fn detect_line_start(original_tokens: &TokenIterator) -> String {
     }
     format!("{} *", newline(original_tokens))
 }
-

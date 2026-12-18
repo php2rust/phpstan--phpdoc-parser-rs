@@ -89,7 +89,8 @@ impl<F> Differ<F> {
             trace.push(v.clone());
             let mut k = -d;
             while k <= d {
-                let mut x = if k == -d || (k != d && at(&v, k - 1, offset) < at(&v, k + 1, offset)) {
+                let mut x = if k == -d || (k != d && at(&v, k - 1, offset) < at(&v, k + 1, offset))
+                {
                     at(&v, k + 1, offset)
                 } else {
                     at(&v, k - 1, offset) + 1

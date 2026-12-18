@@ -16,7 +16,10 @@ pub struct CloningVisitor;
 impl NodeVisitor for CloningVisitor {
     fn enter_node(&mut self, node: &mut AnyNode) -> Visit {
         let original = node.clone();
-        node.set_attribute(Attribute::ORIGINAL_NODE, Some(AttributeValue::from(original)));
+        node.set_attribute(
+            Attribute::ORIGINAL_NODE,
+            Some(AttributeValue::from(original)),
+        );
         Visit::Keep
     }
 }

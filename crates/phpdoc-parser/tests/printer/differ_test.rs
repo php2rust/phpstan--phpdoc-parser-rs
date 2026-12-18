@@ -24,7 +24,11 @@ fn format_diff_string(diff: &[DiffElem<'_, char>]) -> String {
 
 fn failures(
     section: &str,
-    diff: impl for<'a> Fn(&Differ<fn(&char, &char) -> bool>, &'a [char], &'a [char]) -> Vec<DiffElem<'a, char>>,
+    diff: impl for<'a> Fn(
+        &Differ<fn(&char, &char) -> bool>,
+        &'a [char],
+        &'a [char],
+    ) -> Vec<DiffElem<'a, char>>,
 ) -> Vec<String> {
     let differ: Differ<fn(&char, &char) -> bool> = Differ::new(|a, b| a == b);
     rows(&PRINTER, section)
@@ -33,8 +37,12 @@ fn failures(
             let old: Vec<char> = row["old"].as_str().expect("old").chars().collect();
             let new: Vec<char> = row["new"].as_str().expect("new").chars().collect();
             let actual = format_diff_string(&diff(&differ, &old, &new));
-            (row["expected"] != actual.as_str())
-                .then(|| format!("{}: expected {}, got {actual}", row["name"], row["expected"]))
+            (row["expected"] != actual.as_str()).then(|| {
+                format!(
+                    "{}: expected {}, got {actual}",
+                    row["name"], row["expected"]
+                )
+            })
         })
         .collect()
 }

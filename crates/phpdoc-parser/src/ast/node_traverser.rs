@@ -12,8 +12,7 @@
 //!
 //! Upstream: phpstan/phpdoc-parser src/Ast/NodeTraverser.php
 
-use std::error;
-use std::fmt;
+use std::{error, fmt};
 
 use super::{AnyNode, AnyNodeRef, NodeVisitor, PropMut, Visit};
 
@@ -261,11 +260,22 @@ impl<'a> NodeTraverser<'a> {
 }
 
 /// `ensureReplacementReasonable()`.
-fn ensure_replacement_reasonable(old: AnyNodeRef<'_>, new: AnyNodeRef<'_>) -> Result<(), LogicException> {
+fn ensure_replacement_reasonable(
+    old: AnyNodeRef<'_>,
+    new: AnyNodeRef<'_>,
+) -> Result<(), LogicException> {
     let checks = [
         ("TypeNode", old.is_type_node(), new.is_type_node()),
-        ("ConstExprNode", old.is_const_expr_node(), new.is_const_expr_node()),
-        ("PhpDocChildNode", old.is_php_doc_child_node(), new.is_php_doc_child_node()),
+        (
+            "ConstExprNode",
+            old.is_const_expr_node(),
+            new.is_const_expr_node(),
+        ),
+        (
+            "PhpDocChildNode",
+            old.is_php_doc_child_node(),
+            new.is_php_doc_child_node(),
+        ),
         (
             "PhpDocTagValueNode",
             old.is_php_doc_tag_value_node(),
@@ -282,4 +292,3 @@ fn ensure_replacement_reasonable(old: AnyNodeRef<'_>, new: AnyNodeRef<'_>) -> Re
     }
     Ok(())
 }
-

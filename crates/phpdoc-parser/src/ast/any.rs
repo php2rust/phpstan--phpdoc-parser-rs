@@ -8,13 +8,14 @@
 //!
 //! Upstream: none
 
-use std::fmt;
-use std::mem;
+use std::{fmt, mem};
+
+use php_value::string::PhpString;
 
 use super::const_expr::{
     ConstExprArrayItemNode, ConstExprArrayNode, ConstExprFalseNode, ConstExprFloatNode,
-    ConstExprIntegerNode, ConstExprNode, ConstExprNullNode, ConstExprStringNode,
-    ConstExprTrueNode, ConstFetchNode, DoctrineConstExprStringNode, QuoteType,
+    ConstExprIntegerNode, ConstExprNode, ConstExprNullNode, ConstExprStringNode, ConstExprTrueNode,
+    ConstFetchNode, DoctrineConstExprStringNode, QuoteType,
 };
 use super::php_doc::doctrine::{
     DoctrineAnnotation, DoctrineArgument, DoctrineArray, DoctrineArrayItem, DoctrineArrayKey,
@@ -42,7 +43,6 @@ use super::types::{
     RelativeNameNode, TemplateDeclarationTypeNode, ThisTypeNode, TypeNode, UnionTypeNode, Variance,
 };
 use super::{Attributes, LogicException, Node};
-use php_value::string::PhpString;
 
 /// A property value that is not a node, as PHP's `===` compares it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -123,7 +123,10 @@ pub trait ListSlot {
 /// message: PHP throws a `TypeError`, or for an array item takes the
 /// node).
 fn misplaced(node: &AnyNode) -> LogicException {
-    LogicException(format!("Trying to replace a node with {}", node.class_name()))
+    LogicException(format!(
+        "Trying to replace a node with {}",
+        node.class_name()
+    ))
 }
 
 /// A value of a node property type: a node class or one of the enums
