@@ -6,19 +6,29 @@
 //!
 //! Upstream: phpstan/phpdoc-parser src/Ast/Node.php src/Ast/NodeAttributes.php
 
+mod any;
 mod attribute;
 mod comment;
 pub mod const_expr;
+mod node_traverser;
+pub mod node_visitor;
 pub mod php_doc;
 pub mod types;
 
 use std::fmt;
 
+pub use any::{
+    AnyNode, AnyNodeRef, AsScalar, ListSlot, NodeValue, Placeholder, Prop, PropMut, Properties,
+    Scalar, Slot,
+};
 pub use attribute::Attribute;
 pub use comment::Comment;
+pub use node_traverser::{LogicException, NodeTraverser};
+pub use node_visitor::{NodeVisitor, Visit};
 
 /// An attribute value. The parsers set integers (lines and token indexes)
-/// and comment lists; callers may set strings too.
+/// and comment lists, the cloning visitor the original node; callers may
+/// set strings too.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum AttributeValue {
     /// An integer, e.g. `startLine`.
@@ -27,6 +37,8 @@ pub enum AttributeValue {
     String(String),
     /// A list of comments (`comments`).
     Comments(Vec<Comment>),
+    /// A node (`originalNode`).
+    Node(Box<AnyNode>),
 }
 
 impl AttributeValue {
@@ -35,6 +47,15 @@ impl AttributeValue {
     pub const fn as_int(&self) -> Option<i64> {
         match self {
             Self::Int(value) => Some(*value),
+            _ => None,
+        }
+    }
+
+    /// The node, if the value is one.
+    #[must_use]
+    pub fn as_node(&self) -> Option<&AnyNode> {
+        match self {
+            Self::Node(node) => Some(node),
             _ => None,
         }
     }
@@ -64,6 +85,12 @@ impl From<usize> for AttributeValue {
 impl From<&str> for AttributeValue {
     fn from(value: &str) -> Self {
         Self::String(value.to_owned())
+    }
+}
+
+impl From<AnyNode> for AttributeValue {
+    fn from(value: AnyNode) -> Self {
+        Self::Node(Box::new(value))
     }
 }
 
