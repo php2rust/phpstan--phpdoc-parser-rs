@@ -1,0 +1,2024 @@
+{
+    "print_format_preserving": [
+        {
+            "name": "0",
+            "visitor": "noopVisitor",
+            "args": [],
+            "input": "/** */",
+            "expected": "/** */"
+        },
+        {
+            "name": "1",
+            "visitor": "noopVisitor",
+            "args": [],
+            "input": "/** @api */",
+            "expected": "/** @api */"
+        },
+        {
+            "name": "2",
+            "visitor": "noopVisitor",
+            "args": [],
+            "input": "/**\n */",
+            "expected": "/**\n */"
+        },
+        {
+            "name": "3",
+            "visitor": "noopVisitor",
+            "args": [],
+            "input": "/** @param Foo $foo */",
+            "expected": "/** @param Foo $foo */"
+        },
+        {
+            "name": "4",
+            "visitor": "noopVisitor",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n */",
+            "expected": "/**\n * @param Foo $foo\n */"
+        },
+        {
+            "name": "5",
+            "visitor": "removeFirst",
+            "args": [],
+            "input": "/** @param Foo $foo */",
+            "expected": "/**  */"
+        },
+        {
+            "name": "6",
+            "visitor": "removeFirst",
+            "args": [],
+            "input": "/** @param Foo $foo*/",
+            "expected": "/** */"
+        },
+        {
+            "name": "7",
+            "visitor": "removeFirst",
+            "args": [],
+            "input": "/** @return Foo */",
+            "expected": "/**  */"
+        },
+        {
+            "name": "8",
+            "visitor": "removeFirst",
+            "args": [],
+            "input": "/** @return Foo*/",
+            "expected": "/** */"
+        },
+        {
+            "name": "9",
+            "visitor": "removeFirst",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n */",
+            "expected": "/**\n */"
+        },
+        {
+            "name": "10",
+            "visitor": "removeFirst",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @param Bar $bar\n */"
+        },
+        {
+            "name": "11",
+            "visitor": "removeFirst",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @param Bar $bar\n */"
+        },
+        {
+            "name": "12",
+            "visitor": "addThrows",
+            "args": [],
+            "input": "/**\n * @param int $foo multi\n *    line description\n */",
+            "expected": "/**\n * @param int $foo multi\n *    line description\n * @throws Exception\n */"
+        },
+        {
+            "name": "13",
+            "visitor": "addThrows",
+            "args": [],
+            "input": "/**\n *   @param int $foo multi\n * line description\n *   @return void\n */",
+            "expected": "/**\n *   @param int $foo multi\n * line description\n *   @return void\n *   @throws Exception\n */"
+        },
+        {
+            "name": "14",
+            "visitor": "removeLast",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @param Foo $foo\n */"
+        },
+        {
+            "name": "15",
+            "visitor": "removeSecond",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @param Foo $foo\n */"
+        },
+        {
+            "name": "16",
+            "visitor": "removeSecond",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n * @param Baz $baz\n */",
+            "expected": "/**\n * @param Foo $foo\n * @param Baz $baz\n */"
+        },
+        {
+            "name": "17",
+            "visitor": "removeSecond",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n * @param Baz $baz\n */",
+            "expected": "/**\n * @param Foo $foo\n * @param Baz $baz\n */"
+        },
+        {
+            "name": "18",
+            "visitor": "changeReturnType",
+            "args": [],
+            "input": "/** @return Foo */",
+            "expected": "/** @return Bar */"
+        },
+        {
+            "name": "19",
+            "visitor": "wrapNullableTypeInAnotherOne",
+            "args": [],
+            "input": "/** @return ?Foo */",
+            "expected": "/** @return ?(?Bar) */"
+        },
+        {
+            "name": "20",
+            "visitor": "changeConditionalSubjectType",
+            "args": [],
+            "input": "/** @return (Foo is Bar ? true : false) */",
+            "expected": "/** @return ((?Bar) is Bar ? true : false) */"
+        },
+        {
+            "name": "21",
+            "visitor": "changeReturnType",
+            "args": [],
+            "input": "/** @return Foo*/",
+            "expected": "/** @return Bar*/"
+        },
+        {
+            "name": "22",
+            "visitor": "changeReturnType",
+            "args": [],
+            "input": "/**\n * @return Foo\n * @param Foo $foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @return Bar\n * @param Foo $foo\n * @param Bar $bar\n */"
+        },
+        {
+            "name": "23",
+            "visitor": "changeReturnType",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @return Foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @param Foo $foo\n * @return Bar\n * @param Bar $bar\n */"
+        },
+        {
+            "name": "24",
+            "visitor": "changeReturnType",
+            "args": [],
+            "input": "/**\n * @return Foo\n * @param Foo $foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @return Bar\n * @param Foo $foo\n * @param Bar $bar\n */"
+        },
+        {
+            "name": "25",
+            "visitor": "changeReturnType",
+            "args": [],
+            "input": "/**\n * @param Foo $foo Foo description\n * @return Foo Foo return description\n * @param Bar $bar Bar description\n */",
+            "expected": "/**\n * @param Foo $foo Foo description\n * @return Bar Foo return description\n * @param Bar $bar Bar description\n */"
+        },
+        {
+            "name": "26",
+            "visitor": "replaceFirst",
+            "args": [],
+            "input": "/** @param Foo $foo */",
+            "expected": "/** @param Baz $a */"
+        },
+        {
+            "name": "27",
+            "visitor": "replaceFirst",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n */",
+            "expected": "/**\n * @param Baz $a\n */"
+        },
+        {
+            "name": "28",
+            "visitor": "replaceFirst",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n */",
+            "expected": "/**\n * @param Baz $a\n */"
+        },
+        {
+            "name": "29",
+            "visitor": "insertFirst",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n */",
+            "expected": "/**\n * @param Baz $a\n * @param Foo $foo\n */"
+        },
+        {
+            "name": "30",
+            "visitor": "insertFirst",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n */",
+            "expected": "/**\n * @param Baz $a\n * @param Foo $foo\n */"
+        },
+        {
+            "name": "31",
+            "visitor": "insertSecond",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n */",
+            "expected": "/**\n * @param Foo $foo\n * @param Baz $a\n */"
+        },
+        {
+            "name": "32",
+            "visitor": "insertSecond",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @param Foo $foo\n * @param Baz $a\n * @param Bar $bar\n */"
+        },
+        {
+            "name": "33",
+            "visitor": "insertSecond",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @param Foo $foo\n * @param Baz $a\n * @param Bar $bar\n */"
+        },
+        {
+            "name": "34",
+            "visitor": "insertSecond",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @param Foo $foo\n * @param Baz $a\n * @param Bar $bar\n */"
+        },
+        {
+            "name": "35",
+            "visitor": "replaceLast",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n */",
+            "expected": "/**\n * @param Baz $a\n */"
+        },
+        {
+            "name": "36",
+            "visitor": "replaceLast",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n */",
+            "expected": "/**\n * @param Foo $foo\n * @param Baz $a\n */"
+        },
+        {
+            "name": "37",
+            "visitor": "insertFirstTypeInUnionType",
+            "args": [],
+            "input": "/**\n * @param Bar|Baz $foo\n */",
+            "expected": "/**\n * @param Foo|Bar|Baz $foo\n */"
+        },
+        {
+            "name": "38",
+            "visitor": "insertFirstTypeInUnionType",
+            "args": [],
+            "input": "/**\n * @param Bar|Baz $foo\n * @param Foo $bar\n */",
+            "expected": "/**\n * @param Foo|Bar|Baz $foo\n * @param Foo $bar\n */"
+        },
+        {
+            "name": "39",
+            "visitor": "replaceTypesInUnionType",
+            "args": [],
+            "input": "/**\n * @param Foo|Bar $bar\n */",
+            "expected": "/**\n * @param Lorem|Ipsum $bar\n */"
+        },
+        {
+            "name": "40",
+            "visitor": "addCallableTemplateType",
+            "args": [],
+            "input": "/** @var Closure(): T */",
+            "expected": "/** @var Closure<T of int>(): T */"
+        },
+        {
+            "name": "41",
+            "visitor": "addCallableTemplateType",
+            "args": [],
+            "input": "/** @var \\Closure<U>(U): T */",
+            "expected": "/** @var \\Closure<U, T of int>(U): T */"
+        },
+        {
+            "name": "42",
+            "visitor": "replaceParametersInCallableType",
+            "args": [],
+            "input": "/**\n * @param callable(): void $cb\n */",
+            "expected": "/**\n * @param callable(Foo $foo, Bar $bar): void $cb\n */"
+        },
+        {
+            "name": "43",
+            "visitor": "removeParametersInCallableType",
+            "args": [],
+            "input": "/**\n * @param callable(Foo $foo, Bar $bar): void $cb\n */",
+            "expected": "/**\n * @param callable(): void $cb\n */"
+        },
+        {
+            "name": "44",
+            "visitor": "changeCallableTypeIdentifier",
+            "args": [],
+            "input": "/**\n * @param callable(Foo $foo, Bar $bar): void $cb\n * @param callable(): void $cb2\n */",
+            "expected": "/**\n * @param Closure(Foo $foo, Bar $bar): void $cb\n * @param Closure(): void $cb2\n */"
+        },
+        {
+            "name": "45",
+            "visitor": "addItemsToArrayShape",
+            "args": [],
+            "input": "/**\n * @return array{float}\n */",
+            "expected": "/**\n * @return array{float, int, string}\n */"
+        },
+        {
+            "name": "46",
+            "visitor": "addItemsToArrayShape",
+            "args": [],
+            "input": "/**\n * @return array{float, Foo}\n */",
+            "expected": "/**\n * @return array{float, int, Foo, string}\n */"
+        },
+        {
+            "name": "47",
+            "visitor": "addItemsToArrayShape",
+            "args": [],
+            "input": "/**\n * @return array{\n *   float,\n *   Foo,\n * }\n */",
+            "expected": "/**\n * @return array{\n *   float,\n *   int,\n *   Foo,\n *   string,\n * }\n */"
+        },
+        {
+            "name": "48",
+            "visitor": "addItemsToArrayShape",
+            "args": [],
+            "input": "/**\n * @return array{\n *   float,\n *   Foo\n * }\n */",
+            "expected": "/**\n * @return array{\n *   float,\n *   int,\n *   Foo,\n *   string\n * }\n */"
+        },
+        {
+            "name": "49",
+            "visitor": "addItemsToArrayShape",
+            "args": [],
+            "input": "/**\n * @return array{\n *     float,\n *     Foo\n * }\n */",
+            "expected": "/**\n * @return array{\n *     float,\n *     int,\n *     Foo,\n *     string\n * }\n */"
+        },
+        {
+            "name": "50",
+            "visitor": "addItemsToArrayShape",
+            "args": [],
+            "input": "/**\n * @return array{\n *   float,\n *   Foo,\n * }\n */",
+            "expected": "/**\n * @return array{\n *   float,\n *   int,\n *   Foo,\n *   string,\n * }\n */"
+        },
+        {
+            "name": "51",
+            "visitor": "addItemsToArrayShape",
+            "args": [],
+            "input": "/**\n * @return array{\n *   float,\n *   Foo\n * }\n */",
+            "expected": "/**\n * @return array{\n *   float,\n *   int,\n *   Foo,\n *   string\n * }\n */"
+        },
+        {
+            "name": "52",
+            "visitor": "addItemsToArrayShape",
+            "args": [],
+            "input": "/**\n * @return array{\n *     float,\n *     Foo\n * }\n */",
+            "expected": "/**\n * @return array{\n *     float,\n *     int,\n *     Foo,\n *     string\n * }\n */"
+        },
+        {
+            "name": "53",
+            "visitor": "addItemsToObjectShape",
+            "args": [],
+            "input": "/**\n * @return object{}\n */",
+            "expected": "/**\n * @return object{foo: int}\n */"
+        },
+        {
+            "name": "54",
+            "visitor": "addItemsToObjectShape",
+            "args": [],
+            "input": "/**\n * @return object{bar: string}\n */",
+            "expected": "/**\n * @return object{bar: string, foo: int}\n */"
+        },
+        {
+            "name": "55",
+            "visitor": "addItemsToObjectShape",
+            "args": [],
+            "input": "/**\n * @return object{bar: string}\n */",
+            "expected": "/**\n * @return object{bar: string, foo: int}\n */"
+        },
+        {
+            "name": "56",
+            "visitor": "addItemsWithCommentsToMultilineArrayShape",
+            "args": [],
+            "input": "/**\n * @return array{\n *  // foo\n *  a: int,\n *  c: string\n * }\n */",
+            "expected": "/**\n * @return array{\n *  // foo\n *  a: int,\n *  // bar\n *  b: int,\n *  c: string,\n *  // first comment\n *  d: string,\n *  // second comment\n *  e: string,\n *  // third comment\n *  // fourth comment\n *  f: string\n * }\n */"
+        },
+        {
+            "name": "57",
+            "visitor": "prependItemsWithCommentsToMultilineArrayShape",
+            "args": [],
+            "input": "/**\n * @return array{\n *  b: int,\n * }\n */",
+            "expected": "/**\n * @return array{\n *  // first item\n *  a: int,\n *  b: int,\n * }\n */"
+        },
+        {
+            "name": "58",
+            "visitor": "changeCommentOnArrayShapeItem",
+            "args": [],
+            "input": "/**\n * @return array{\n *   a: int,\n * }\n */",
+            "expected": "/**\n * @return array{\n *   // puppies\n *   a: int,\n * }\n */"
+        },
+        {
+            "name": "59",
+            "visitor": "addItemsWithCommentsToObjectShape",
+            "args": [],
+            "input": "/**\n * @return object{\n *   // your favorite bar\n *   bar: string\n * }\n */",
+            "expected": "/**\n * @return object{\n *   // your favorite bar\n *   bar: string,\n *   // favorite foo\n *   foo: int\n * }\n */"
+        },
+        {
+            "name": "60",
+            "visitor": "removeItemWithComment",
+            "args": [],
+            "input": "/**\n * @return array{\n *  a: string,\n *  // b comment\n *  b: int,\n * }\n */",
+            "expected": "/**\n * @return array{\n *  a: string,\n * }\n */"
+        },
+        {
+            "name": "61",
+            "visitor": "addItemsToConstExprArray",
+            "args": [],
+            "input": "/** @method int doFoo(array $foo = []) */",
+            "expected": "/** @method int doFoo(array $foo = [123]) */"
+        },
+        {
+            "name": "62",
+            "visitor": "addItemsToConstExprArray",
+            "args": [],
+            "input": "/** @method int doFoo(array $foo = [420]) */",
+            "expected": "/** @method int doFoo(array $foo = [420, 123]) */"
+        },
+        {
+            "name": "63",
+            "visitor": "removeKeyFromConstExprArrayItem",
+            "args": [],
+            "input": "/** @method int doFoo(array $foo = [123 => 456]) */",
+            "expected": "/** @method int doFoo(array $foo = [456]) */"
+        },
+        {
+            "name": "64",
+            "visitor": "addKeyToConstExprArrayItem",
+            "args": [],
+            "input": "/** @method int doFoo(array $foo = [456]) */",
+            "expected": "/** @method int doFoo(array $foo = [123 => 456]) */"
+        },
+        {
+            "name": "65",
+            "visitor": "addTemplateTagBound",
+            "args": [],
+            "input": "/** @template T */",
+            "expected": "/** @template T of int */"
+        },
+        {
+            "name": "66",
+            "visitor": "addTemplateTagBound",
+            "args": [],
+            "input": "/** @template T of string */",
+            "expected": "/** @template T of int */"
+        },
+        {
+            "name": "67",
+            "visitor": "addTemplateTagBound",
+            "args": [],
+            "input": "/** @template T super string */",
+            "expected": "/** @template T of int super string */"
+        },
+        {
+            "name": "68",
+            "visitor": "removeTemplateTagBound",
+            "args": [],
+            "input": "/** @template T of int */",
+            "expected": "/** @template T */"
+        },
+        {
+            "name": "69",
+            "visitor": "addTemplateTagLowerBound",
+            "args": [],
+            "input": "/** @template T */",
+            "expected": "/** @template T super int */"
+        },
+        {
+            "name": "70",
+            "visitor": "addTemplateTagLowerBound",
+            "args": [],
+            "input": "/** @template T super string */",
+            "expected": "/** @template T super int */"
+        },
+        {
+            "name": "71",
+            "visitor": "addTemplateTagLowerBound",
+            "args": [],
+            "input": "/** @template T of string */",
+            "expected": "/** @template T of string super int */"
+        },
+        {
+            "name": "72",
+            "visitor": "removeTemplateTagLowerBound",
+            "args": [],
+            "input": "/** @template T super int */",
+            "expected": "/** @template T */"
+        },
+        {
+            "name": "73",
+            "visitor": "addKeyNameToArrayShapeItemNode",
+            "args": [],
+            "input": "/** @return array{Foo} */",
+            "expected": "/** @return array{'test': Foo} */"
+        },
+        {
+            "name": "74",
+            "visitor": "removeKeyNameToArrayShapeItemNode",
+            "args": [],
+            "input": "/** @return array{'test': Foo} */",
+            "expected": "/** @return array{Foo} */"
+        },
+        {
+            "name": "75",
+            "visitor": "changeArrayShapeKind",
+            "args": [],
+            "input": "/** @return array{Foo, Bar} */",
+            "expected": "/** @return list{Foo, Bar} */"
+        },
+        {
+            "name": "76",
+            "visitor": "changeParameterName",
+            "args": [],
+            "input": "/** @param int $a */",
+            "expected": "/** @param int $bz */"
+        },
+        {
+            "name": "77",
+            "visitor": "changeParameterName",
+            "args": [],
+            "input": "/**\n * @param int $a\n */",
+            "expected": "/**\n * @param int $bz\n */"
+        },
+        {
+            "name": "78",
+            "visitor": "changeParameterName",
+            "args": [],
+            "input": "/**\n * @param int $a\n * @return string\n */",
+            "expected": "/**\n * @param int $bz\n * @return string\n */"
+        },
+        {
+            "name": "79",
+            "visitor": "changeParameterName",
+            "args": [],
+            "input": "/**\n * @param int $a haha description\n * @return string\n */",
+            "expected": "/**\n * @param int $bz haha description\n * @return string\n */"
+        },
+        {
+            "name": "80",
+            "visitor": "changeParameterDescription",
+            "args": [],
+            "input": "/** @param int $a */",
+            "expected": "/** @param int $a hehe */"
+        },
+        {
+            "name": "81",
+            "visitor": "changeParameterDescription",
+            "args": [],
+            "input": "/** @param int $a haha */",
+            "expected": "/** @param int $a hehe */"
+        },
+        {
+            "name": "82",
+            "visitor": "changeParameterDescription",
+            "args": [],
+            "input": "/** @param int $a */",
+            "expected": "/** @param int $a hehe */"
+        },
+        {
+            "name": "83",
+            "visitor": "changeParameterDescription",
+            "args": [],
+            "input": "/**\n * @param int $a haha\n */",
+            "expected": "/**\n * @param int $a hehe\n */"
+        },
+        {
+            "name": "84",
+            "visitor": "changeOffsetAccess",
+            "args": [],
+            "input": "/**\n * @param Foo[awesome] $a haha\n */",
+            "expected": "/**\n * @param Foo[baz] $a haha\n */"
+        },
+        {
+            "name": "85",
+            "visitor": "changeTypeAliasImportAs",
+            "args": [],
+            "input": "/**\n * @phpstan-import-type TypeAlias from AnotherClass as DifferentAlias\n */",
+            "expected": "/**\n * @phpstan-import-type TypeAlias from AnotherClass as Ciao\n */"
+        },
+        {
+            "name": "86",
+            "visitor": "removeImportAs",
+            "args": [],
+            "input": "/**\n * @phpstan-import-type TypeAlias from AnotherClass as DifferentAlias\n */",
+            "expected": "/**\n * @phpstan-import-type TypeAlias from AnotherClass\n */"
+        },
+        {
+            "name": "87",
+            "visitor": "addTypeAliasTemplateType",
+            "args": [],
+            "input": "/** @phpstan-type Foo array{int} */",
+            "expected": "/** @phpstan-type Foo<T of int> array{int} */"
+        },
+        {
+            "name": "88",
+            "visitor": "addTypeAliasTemplateType",
+            "args": [],
+            "input": "/** @phpstan-type Foo<U> array{U} */",
+            "expected": "/** @phpstan-type Foo<U, T of int> array{U} */"
+        },
+        {
+            "name": "89",
+            "visitor": "addTypeAliasTemplateType",
+            "args": [],
+            "input": "/**\n * @phpstan-type Foo<\n *     U,\n *     V,\n * > array{U, V}\n */",
+            "expected": "/**\n * @phpstan-type Foo<\n *     U,\n *     V,\n *     T of int,\n * > array{U, V}\n */"
+        },
+        {
+            "name": "90",
+            "visitor": "removeTypeAliasTemplateType",
+            "args": [],
+            "input": "/** @phpstan-type Foo<T,   U> array{T} */",
+            "expected": "/** @phpstan-type Foo<T> array{T} */"
+        },
+        {
+            "name": "91",
+            "visitor": "changeTypeAliasTemplateBound",
+            "args": [],
+            "input": "/** @phpstan-type Foo<T,   U> array{T,   U} */",
+            "expected": "/** @phpstan-type Foo<T,   U of object> array{T,   U} */"
+        },
+        {
+            "name": "92",
+            "visitor": "addMethodTemplateType",
+            "args": [],
+            "input": "/** @method int doFoo() */",
+            "expected": "/** @method int doFoo<T of int>() */"
+        },
+        {
+            "name": "93",
+            "visitor": "addMethodTemplateType",
+            "args": [],
+            "input": "/** @method int doFoo<U>() */",
+            "expected": "/** @method int doFoo<U, T of int>() */"
+        },
+        {
+            "name": "94",
+            "visitor": "changeCallableReturnTypeFactory",
+            "args": [
+                "string"
+            ],
+            "input": "/** @param callable(): int $a */",
+            "expected": "/** @param callable(): string $a */"
+        },
+        {
+            "name": "95",
+            "visitor": "changeCallableReturnTypeFactory",
+            "args": [
+                "(int | string)"
+            ],
+            "input": "/** @param callable(): int $a */",
+            "expected": "/** @param callable(): (int|string) $a */"
+        },
+        {
+            "name": "96",
+            "visitor": "changeCallableReturnTypeFactory",
+            "args": [
+                "string"
+            ],
+            "input": "/** @param callable(): (int|string) $a */",
+            "expected": "/** @param callable(): string $a */"
+        },
+        {
+            "name": "97",
+            "visitor": "changeCallableReturnTypeFactory",
+            "args": [
+                "(string | int)"
+            ],
+            "input": "/** @param callable(): (int|string) $a */",
+            "expected": "/** @param callable(): (string|int) $a */"
+        },
+        {
+            "name": "98",
+            "visitor": "changeCallableReturnTypeCallbackFactory",
+            "args": [
+                "closure at line 1857"
+            ],
+            "input": "/** @param callable(): int $a */",
+            "expected": "/** @param callable(): string $a */"
+        },
+        {
+            "name": "99",
+            "visitor": "changeCallableReturnTypeCallbackFactory",
+            "args": [
+                "closure at line 1863"
+            ],
+            "input": "/** @param callable(): (int) $a */",
+            "expected": "/** @param callable(): string $a */"
+        },
+        {
+            "name": "100",
+            "visitor": "changeCallableReturnTypeCallbackFactory",
+            "args": [
+                "closure at line 1869"
+            ],
+            "input": "/** @param callable(): int $a */",
+            "expected": "/** @param callable(): string $a */"
+        },
+        {
+            "name": "101",
+            "visitor": "changeCallableReturnTypeCallbackFactory",
+            "args": [
+                "closure at line 1879"
+            ],
+            "input": "/** @param callable(): (int) $a */",
+            "expected": "/** @param callable(): string $a */"
+        },
+        {
+            "name": "102",
+            "visitor": "line 1889",
+            "args": [],
+            "input": "/** @param Foo&Bar&Baz $a */",
+            "expected": "/** @param Foo&Bar&(Lorem|Ipsum) $a */"
+        },
+        {
+            "name": "103",
+            "visitor": "line 1909",
+            "args": [],
+            "input": "/** @param Foo&Bar $a */",
+            "expected": "/** @param Foo&Bar&(Lorem|Ipsum) $a */"
+        },
+        {
+            "name": "104",
+            "visitor": "line 1929",
+            "args": [],
+            "input": "/** @param Foo&Bar $a */",
+            "expected": "/** @param (Lorem|Ipsum)&Foo&Bar $a */"
+        },
+        {
+            "name": "105",
+            "visitor": "line 1949",
+            "args": [],
+            "input": "/** @param Foo&Bar $a */",
+            "expected": "/** @param (Lorem|Ipsum)&Baz&Dolor $a */"
+        },
+        {
+            "name": "106",
+            "visitor": "line 1973",
+            "args": [],
+            "input": "/** @var string&(integer|float) */",
+            "expected": "/** @var string&(int|float) */"
+        },
+        {
+            "name": "107",
+            "visitor": "line 1990",
+            "args": [],
+            "input": "/** @var ArrayObject<int[]> */",
+            "expected": "/** @var ArrayObject<array<int>> */"
+        },
+        {
+            "name": "108",
+            "visitor": "line 2011",
+            "args": [],
+            "input": "/** @return callable(): (null|null) */",
+            "expected": "/** @return callable(): (int|null) */"
+        },
+        {
+            "name": "109",
+            "visitor": "line 2031",
+            "args": [],
+            "input": "/** @param \\DateTimeImmutable::ATOM $date */",
+            "expected": "/** @param DateTimeImmutable::ATOM $date */"
+        },
+        {
+            "name": "110",
+            "visitor": "line 2048",
+            "args": [],
+            "input": "/** @param \\Lorem\\Ipsum $ipsum */",
+            "expected": "/** @param Ipsum $ipsum */"
+        },
+        {
+            "name": "111",
+            "visitor": "line 2065",
+            "args": [],
+            "input": "/** @phpstan-import-type Foo from \\Bar as Lorem */",
+            "expected": "/** @phpstan-import-type Foo from Bar as Lorem */"
+        },
+        {
+            "name": "112",
+            "visitor": "line 2082",
+            "args": [],
+            "input": "/** @Foo({a: 1}) */",
+            "expected": "/** @Foo({1}) */"
+        },
+        {
+            "name": "113",
+            "visitor": "line 2099",
+            "args": [],
+            "input": "/** @Foo({a: 1}) */",
+            "expected": "/** @Foo({b: 1}) */"
+        },
+        {
+            "name": "114",
+            "visitor": "line 2116",
+            "args": [],
+            "input": "/** @Foo({a = 1}) */",
+            "expected": "/** @Foo({b = 1}) */"
+        },
+        {
+            "name": "115",
+            "visitor": "line 2143",
+            "args": [],
+            "input": "/**\n * @param int $foo multi\n *   line description\n * @return void\n */",
+            "expected": "/**\n * @param int $bar multi\n *   line description\n * @return void\n */"
+        },
+        {
+            "name": "116",
+            "visitor": "line 2160",
+            "args": [],
+            "input": "/**\n     * First line\n     * second line\n     *\n     * @param int $a\n     */",
+            "expected": "/**\n     * Changed line\n     * second line\n     *\n     * @param int $a\n     */"
+        },
+        {
+            "name": "117",
+            "visitor": "line 2177",
+            "args": [],
+            "input": "/**\n     * @param int $a\n     */",
+            "expected": "/**\n     * @param int $a\n     * @return int first\n     *\n     *   second\n     */"
+        },
+        {
+            "name": "118",
+            "visitor": "noopVisitor",
+            "args": [],
+            "input": "/** @\\Foo\\Id */",
+            "expected": "/** @\\Foo\\Id */"
+        },
+        {
+            "name": "119",
+            "visitor": "noopVisitor",
+            "args": [],
+            "input": "/**\n * @ORM\\Column(type=\"string\")\n * @\\Foo\\Id\n */",
+            "expected": "/**\n * @ORM\\Column(type=\"string\")\n * @\\Foo\\Id\n */"
+        },
+        {
+            "name": "120",
+            "visitor": "changeDoctrineDescriptionVisitor",
+            "args": [],
+            "input": "/** @Route(\"/path\", name=\"x\") some description */",
+            "expected": "/** @Route(\"/path\", name=\"x\") other description */"
+        },
+        {
+            "name": "121",
+            "visitor": "changeDoctrineDescriptionVisitor",
+            "args": [],
+            "input": "/** @\\Foo\\Route(\"/path\") some description */",
+            "expected": "/** @\\Foo\\Route(\"/path\") other description */"
+        },
+        {
+            "name": "122",
+            "visitor": "changeDoctrineDescriptionVisitor",
+            "args": [],
+            "input": "/** @\\Foo\\Id some description */",
+            "expected": "/** @\\Foo\\Id other description */"
+        },
+        {
+            "name": "123",
+            "visitor": "line 2245",
+            "args": [],
+            "input": "/** @Foo() */",
+            "expected": "/** @Foo(1, 2, 3) */"
+        },
+        {
+            "name": "124",
+            "visitor": "line 2277",
+            "args": [],
+            "input": "/** @Foo(\n *     1,\n *     2,\n *  )\n */",
+            "expected": "/** @Foo(\n *     1,\n *     2,\n *     3,\n *  )\n */"
+        },
+        {
+            "name": "125",
+            "visitor": "renameDoctrineTagVisitor",
+            "args": [],
+            "input": "/**\n * @\\Foo\\Bar(\n *     name=\"x\",\n *     cols={@\\Foo\\Col(\"a\")}\n * )\n */",
+            "expected": "/**\n * @Bar(\n *     name=\"x\",\n *     cols={@\\Foo\\Col(\"a\")}\n * )\n */"
+        },
+        {
+            "name": "126",
+            "visitor": "renameDoctrineTagVisitor",
+            "args": [],
+            "input": "/** @\\Foo\\Bar(\"a\")  some  description */",
+            "expected": "/** @Bar(\"a\")  some  description */"
+        },
+        {
+            "name": "127",
+            "visitor": "line 2330",
+            "args": [],
+            "input": "/** @param  int  $a */",
+            "expected": "/** @phpstan-param  int  $a */"
+        },
+        {
+            "name": "128",
+            "visitor": "line 2364",
+            "args": [],
+            "input": "/**\n * @X({\n *     1,\n *     2\n *    ,    \n *     3,\n * }\n * )\n */",
+            "expected": "/**\n * @X({\n *     1,\n *     2\n *    ,    \n *     3,\n *     4,\n * }\n * )\n */"
+        },
+        {
+            "name": "129",
+            "visitor": "line 2381",
+            "args": [],
+            "input": "/** @Foo(\"indexBy\" = \"id\", \"name\"=\"foo\") */",
+            "expected": "/** @Foo(\"indexBy\" = \"id\", \"name\"=\"bar\") */"
+        },
+        {
+            "name": "130",
+            "visitor": "line 2398",
+            "args": [],
+            "input": "/** @Foo() */",
+            "expected": "/** @Bar() */"
+        },
+        {
+            "name": "131",
+            "visitor": "line 2418",
+            "args": [],
+            "input": "/** @param-immediately-invoked-callable $foo test */",
+            "expected": "/** @param-immediately-invoked-callable $bar foo */"
+        },
+        {
+            "name": "132",
+            "visitor": "line 2436",
+            "args": [],
+            "input": "/** @param-later-invoked-callable $foo test */",
+            "expected": "/** @param-later-invoked-callable $bar foo */"
+        },
+        {
+            "name": "133",
+            "visitor": "line 2454",
+            "args": [],
+            "input": "/** @param-closure-this Foo $test haha */",
+            "expected": "/** @param-closure-this Bar $taste hehe */"
+        },
+        {
+            "name": "134",
+            "visitor": "line 2473",
+            "args": [],
+            "input": "/** @pure-unless-callable-is-impure $foo test */",
+            "expected": "/** @pure-unless-callable-is-impure $bar foo */"
+        },
+        {
+            "name": "135",
+            "visitor": "line 2491",
+            "args": [],
+            "input": "/** @pure-unless-parameter-passed $foo test */",
+            "expected": "/** @pure-unless-parameter-passed $bar foo */"
+        },
+        {
+            "name": "136",
+            "visitor": "line 2509",
+            "args": [],
+            "input": "/** @return Foo[abc] */",
+            "expected": "/** @return self::FOO[abc] */"
+        },
+        {
+            "name": "137",
+            "visitor": "line 2526",
+            "args": [],
+            "input": "/** @return array{foo: int, ...} */",
+            "expected": "/** @return array{foo: int} */"
+        },
+        {
+            "name": "138",
+            "visitor": "line 2543",
+            "args": [],
+            "input": "/** @return array{foo: int, ...} */",
+            "expected": "/** @return array{foo: int, ...<string>} */"
+        },
+        {
+            "name": "139",
+            "visitor": "line 2560",
+            "args": [],
+            "input": "/** @return array{foo: int, ...<string, int>} */",
+            "expected": "/** @return array{foo: int, ...<string, int>} */"
+        },
+        {
+            "name": "140",
+            "visitor": "line 2568",
+            "args": [],
+            "input": "/** @return array{...<string, int>} */",
+            "expected": "/** @return array{...<string, int>} */"
+        },
+        {
+            "name": "141",
+            "visitor": "line 2576",
+            "args": [],
+            "input": "/** @return array{foo: int, ...<string, int>} */",
+            "expected": "/** @return array{foo: int, ...<string, bool>} */"
+        },
+        {
+            "name": "142",
+            "visitor": "line 2594",
+            "args": [],
+            "input": "/** @return array{foo: int, ...<string, int>} */",
+            "expected": "/** @return array{foo: int, ...<int, int>} */"
+        },
+        {
+            "name": "143",
+            "visitor": "line 2612",
+            "args": [],
+            "input": "/** @return array{foo: int, ...<string>} */",
+            "expected": "/** @return array{foo: int, ...<int, string>} */"
+        },
+        {
+            "name": "144",
+            "visitor": "line 2630",
+            "args": [],
+            "input": "/** @return array{foo: int, ...<string>} */",
+            "expected": "/** @return array{foo: int} */"
+        },
+        {
+            "name": "145",
+            "visitor": "line 2648",
+            "args": [],
+            "input": "/** @return list{int, ...} */",
+            "expected": "/** @return list{int} */"
+        },
+        {
+            "name": "146",
+            "visitor": "line 2665",
+            "args": [],
+            "input": "/** @return list{int, ...} */",
+            "expected": "/** @return list{int, ...<string>} */"
+        },
+        {
+            "name": "147",
+            "visitor": "line 2682",
+            "args": [],
+            "input": "/** @return list{int, ...<string>} */",
+            "expected": "/** @return list{int} */"
+        },
+        {
+            "name": "148",
+            "visitor": "singleCommentLineAddFront",
+            "args": [],
+            "input": "/**\n * @param array{} $foo\n */",
+            "expected": "/**\n * @param array{float} $foo\n */"
+        },
+        {
+            "name": "149",
+            "visitor": "singleCommentLineAddFront",
+            "args": [],
+            "input": "/**\n * @param array{string} $foo\n */",
+            "expected": "/**\n * @param array{// A fractional number\n *  float,\n *  string} $foo\n */"
+        },
+        {
+            "name": "150",
+            "visitor": "singleCommentLineAddFront",
+            "args": [],
+            "input": "/**\n * @param array{\n *   string,int} $foo\n */",
+            "expected": "/**\n * @param array{\n *   // A fractional number\n *   float,\n *   string,int} $foo\n */"
+        },
+        {
+            "name": "151",
+            "visitor": "singleCommentLineAddFront",
+            "args": [],
+            "input": "/**\n * @param array{\n *   string,\n *   int\n * } $foo\n */",
+            "expected": "/**\n * @param array{\n *   // A fractional number\n *   float,\n *   string,\n *   int\n * } $foo\n */"
+        },
+        {
+            "name": "152",
+            "visitor": "singleCommentLineAddMiddle",
+            "args": [],
+            "input": "/**\n * @param array{} $foo\n */",
+            "expected": "/**\n * @param array{float} $foo\n */"
+        },
+        {
+            "name": "153",
+            "visitor": "singleCommentLineAddMiddle",
+            "args": [],
+            "input": "/**\n * @param array{string} $foo\n */",
+            "expected": "/**\n * @param array{string,\n *  // A fractional number\n *  float} $foo\n */"
+        },
+        {
+            "name": "154",
+            "visitor": "singleCommentLineAddMiddle",
+            "args": [],
+            "input": "/**\n * @param array{\n *   string,int} $foo\n */",
+            "expected": "/**\n * @param array{\n *   string,\n *   // A fractional number\n *   float,int} $foo\n */"
+        },
+        {
+            "name": "155",
+            "visitor": "singleCommentLineAddMiddle",
+            "args": [],
+            "input": "/**\n * @param array{\n *   string,\n *   int\n * } $foo\n */",
+            "expected": "/**\n * @param array{\n *   string,\n *   // A fractional number\n *   float,\n *   int\n * } $foo\n */"
+        },
+        {
+            "name": "156",
+            "visitor": "addCommentToCallableParamsFront",
+            "args": [],
+            "input": "/**\n * @param callable(Bar $bar): int $a\n */",
+            "expected": "/**\n * @param callable(// never pet a burning dog\n *  Foo $foo,\n *  Bar $bar): int $a\n */"
+        },
+        {
+            "name": "157",
+            "visitor": "addCommentToCallableParamsMiddle",
+            "args": [],
+            "input": "/**\n * @param callable(Foo $foo): int $a\n */",
+            "expected": "/**\n * @param callable(Foo $foo,\n *  // never pet a burning dog\n *  Bar $bar): int $a\n */"
+        },
+        {
+            "name": "158",
+            "visitor": "addCommentToObjectShapeItemFront",
+            "args": [],
+            "input": "/**\n * @param object{bar: string} $foo\n */",
+            "expected": "/**\n * @param object{// A fractional number\n *  foo: float,\n *  bar: string} $foo\n */"
+        },
+        {
+            "name": "159",
+            "visitor": "addCommentToObjectShapeItemFront",
+            "args": [],
+            "input": "/**\n * @param object{\n *   bar:string,naz:int} $foo\n */",
+            "expected": "/**\n * @param object{\n *   // A fractional number\n *   foo: float,\n *   bar:string,naz:int} $foo\n */"
+        },
+        {
+            "name": "160",
+            "visitor": "addCommentToObjectShapeItemFront",
+            "args": [],
+            "input": "/**\n * @param object{\n *   bar:string,\n *   naz:int\n * } $foo\n */",
+            "expected": "/**\n * @param object{\n *   // A fractional number\n *   foo: float,\n *   bar:string,\n *   naz:int\n * } $foo\n */"
+        },
+        {
+            "name": "161",
+            "visitor": "addCommentToObjectShapeItemMiddle",
+            "args": [],
+            "input": "/**\n * @param object{} $foo\n */",
+            "expected": "/**\n * @param object{bar: float} $foo\n */"
+        },
+        {
+            "name": "162",
+            "visitor": "addCommentToObjectShapeItemMiddle",
+            "args": [],
+            "input": "/**\n * @param object{foo:string} $foo\n */",
+            "expected": "/**\n * @param object{foo:string,\n *  // A fractional number\n *  bar: float} $foo\n */"
+        },
+        {
+            "name": "163",
+            "visitor": "addCommentToObjectShapeItemMiddle",
+            "args": [],
+            "input": "/**\n * @param object{\n *   foo:string,naz:int} $foo\n */",
+            "expected": "/**\n * @param object{\n *   foo:string,\n *   // A fractional number\n *   bar: float,naz:int} $foo\n */"
+        },
+        {
+            "name": "164",
+            "visitor": "addCommentToObjectShapeItemMiddle",
+            "args": [],
+            "input": "/**\n * @param object{\n *   foo:string,\n *   naz:int\n * } $foo\n */",
+            "expected": "/**\n * @param object{\n *   foo:string,\n *   // A fractional number\n *   bar: float,\n *   naz:int\n * } $foo\n */"
+        },
+        {
+            "name": "165",
+            "visitor": "removeFirstType",
+            "args": [],
+            "input": "/** @var A|B|C */",
+            "expected": "/** @var B|C */"
+        },
+        {
+            "name": "166",
+            "visitor": "removeFirstType",
+            "args": [],
+            "input": "/** @var A | B | C */",
+            "expected": "/** @var B | C */"
+        },
+        {
+            "name": "167",
+            "visitor": "removeFirstType",
+            "args": [],
+            "input": "/** @var (A & B & C) */",
+            "expected": "/** @var (B & C) */"
+        },
+        {
+            "name": "168",
+            "visitor": "line 3102",
+            "args": [],
+            "input": "/** @var A|B|C|D */",
+            "expected": "/** @var C|D */"
+        },
+        {
+            "name": "169",
+            "visitor": "unsetSecond",
+            "args": [],
+            "input": "/** @var A|B|C */",
+            "expected": "/** @var A|C */"
+        },
+        {
+            "name": "170",
+            "visitor": "unsetSecond",
+            "args": [],
+            "input": "/**\n * @param Foo $foo\n * @param Bar $bar\n * @param Baz $baz\n */",
+            "expected": "/**\n * @param Foo $foo\n * @param Baz $baz\n */"
+        },
+        {
+            "name": "171",
+            "visitor": "line 3165",
+            "args": [],
+            "input": "/**\n * Text.\n */",
+            "expected": "/**\n * Text.\n *\n * @return int\n */"
+        },
+        {
+            "name": "172",
+            "visitor": "line 3189",
+            "args": [],
+            "input": "/**\n * @var class-string-map<T as  Foo, list<T>>\n */",
+            "expected": "/**\n * @var class-string-map<T as  Bar, list<T>>\n */"
+        }
+    ],
+    "print_type": [
+        {
+            "name": "0",
+            "node": {
+                "class": "IdentifierTypeNode",
+                "name": "int",
+                "attributes": []
+            },
+            "expected": "int"
+        },
+        {
+            "name": "1",
+            "node": {
+                "class": "UnionTypeNode",
+                "types": [
+                    {
+                        "class": "IdentifierTypeNode",
+                        "name": "int",
+                        "attributes": []
+                    },
+                    {
+                        "class": "IdentifierTypeNode",
+                        "name": "string",
+                        "attributes": []
+                    }
+                ],
+                "attributes": []
+            },
+            "expected": "int|string"
+        },
+        {
+            "name": "2",
+            "node": {
+                "class": "GenericTypeNode",
+                "type": {
+                    "class": "IdentifierTypeNode",
+                    "name": "array",
+                    "attributes": []
+                },
+                "genericTypes": [
+                    {
+                        "class": "IdentifierTypeNode",
+                        "name": "int",
+                        "attributes": []
+                    },
+                    {
+                        "class": "UnionTypeNode",
+                        "types": [
+                            {
+                                "class": "IdentifierTypeNode",
+                                "name": "int",
+                                "attributes": []
+                            },
+                            {
+                                "class": "IdentifierTypeNode",
+                                "name": "string",
+                                "attributes": []
+                            }
+                        ],
+                        "attributes": []
+                    }
+                ],
+                "variances": [
+                    "invariant",
+                    "invariant"
+                ],
+                "attributes": []
+            },
+            "expected": "array<int, int|string>"
+        },
+        {
+            "name": "3",
+            "node": {
+                "class": "CallableTypeNode",
+                "identifier": {
+                    "class": "IdentifierTypeNode",
+                    "name": "callable",
+                    "attributes": []
+                },
+                "templateTypes": [],
+                "parameters": [],
+                "returnType": {
+                    "class": "UnionTypeNode",
+                    "types": [
+                        {
+                            "class": "IdentifierTypeNode",
+                            "name": "int",
+                            "attributes": []
+                        },
+                        {
+                            "class": "IdentifierTypeNode",
+                            "name": "string",
+                            "attributes": []
+                        }
+                    ],
+                    "attributes": []
+                },
+                "attributes": []
+            },
+            "expected": "callable(): (int|string)"
+        },
+        {
+            "name": "4",
+            "node": {
+                "class": "CallableTypeNode",
+                "identifier": {
+                    "class": "IdentifierTypeNode",
+                    "name": "callable",
+                    "attributes": []
+                },
+                "templateTypes": [],
+                "parameters": [],
+                "returnType": {
+                    "class": "ArrayTypeNode",
+                    "type": {
+                        "class": "ArrayTypeNode",
+                        "type": {
+                            "class": "ArrayTypeNode",
+                            "type": {
+                                "class": "IdentifierTypeNode",
+                                "name": "int",
+                                "attributes": []
+                            },
+                            "attributes": []
+                        },
+                        "attributes": []
+                    },
+                    "attributes": []
+                },
+                "attributes": []
+            },
+            "expected": "callable(): int[][][]"
+        },
+        {
+            "name": "5",
+            "node": {
+                "class": "ArrayTypeNode",
+                "type": {
+                    "class": "ArrayTypeNode",
+                    "type": {
+                        "class": "CallableTypeNode",
+                        "identifier": {
+                            "class": "IdentifierTypeNode",
+                            "name": "callable",
+                            "attributes": []
+                        },
+                        "templateTypes": [],
+                        "parameters": [],
+                        "returnType": {
+                            "class": "ArrayTypeNode",
+                            "type": {
+                                "class": "IdentifierTypeNode",
+                                "name": "int",
+                                "attributes": []
+                            },
+                            "attributes": []
+                        },
+                        "attributes": []
+                    },
+                    "attributes": []
+                },
+                "attributes": []
+            },
+            "expected": "(callable(): int[])[][]"
+        },
+        {
+            "name": "6",
+            "node": {
+                "class": "NullableTypeNode",
+                "type": {
+                    "class": "UnionTypeNode",
+                    "types": [
+                        {
+                            "class": "IdentifierTypeNode",
+                            "name": "Foo",
+                            "attributes": []
+                        },
+                        {
+                            "class": "IdentifierTypeNode",
+                            "name": "Bar",
+                            "attributes": []
+                        }
+                    ],
+                    "attributes": []
+                },
+                "attributes": []
+            },
+            "expected": "?(Foo|Bar)"
+        },
+        {
+            "name": "7",
+            "node": {
+                "class": "UnionTypeNode",
+                "types": [
+                    {
+                        "class": "IdentifierTypeNode",
+                        "name": "Foo",
+                        "attributes": []
+                    },
+                    {
+                        "class": "IntersectionTypeNode",
+                        "types": [
+                            {
+                                "class": "IdentifierTypeNode",
+                                "name": "Bar",
+                                "attributes": []
+                            },
+                            {
+                                "class": "IdentifierTypeNode",
+                                "name": "Baz",
+                                "attributes": []
+                            }
+                        ],
+                        "attributes": []
+                    }
+                ],
+                "attributes": []
+            },
+            "expected": "Foo|(Bar&Baz)"
+        },
+        {
+            "name": "8",
+            "node": {
+                "class": "NullableTypeNode",
+                "type": {
+                    "class": "ArrayTypeNode",
+                    "type": {
+                        "class": "IdentifierTypeNode",
+                        "name": "Foo",
+                        "attributes": []
+                    },
+                    "attributes": []
+                },
+                "attributes": []
+            },
+            "expected": "?Foo[]"
+        },
+        {
+            "name": "9",
+            "node": {
+                "class": "ArrayTypeNode",
+                "type": {
+                    "class": "NullableTypeNode",
+                    "type": {
+                        "class": "IdentifierTypeNode",
+                        "name": "Foo",
+                        "attributes": []
+                    },
+                    "attributes": []
+                },
+                "attributes": []
+            },
+            "expected": "(?Foo)[]"
+        },
+        {
+            "name": "10",
+            "node": {
+                "class": "NullableTypeNode",
+                "type": {
+                    "class": "NullableTypeNode",
+                    "type": {
+                        "class": "IdentifierTypeNode",
+                        "name": "Foo",
+                        "attributes": []
+                    },
+                    "attributes": []
+                },
+                "attributes": []
+            },
+            "expected": "?(?Foo)"
+        },
+        {
+            "name": "11",
+            "node": {
+                "class": "OffsetAccessTypeNode",
+                "type": {
+                    "class": "IdentifierTypeNode",
+                    "name": "Foo",
+                    "attributes": []
+                },
+                "offset": {
+                    "class": "NullableTypeNode",
+                    "type": {
+                        "class": "NullableTypeNode",
+                        "type": {
+                            "class": "IdentifierTypeNode",
+                            "name": "Bar",
+                            "attributes": []
+                        },
+                        "attributes": []
+                    },
+                    "attributes": []
+                },
+                "attributes": []
+            },
+            "expected": "Foo[?(?Bar)]"
+        },
+        {
+            "name": "12",
+            "node": {
+                "class": "ConditionalTypeNode",
+                "subjectType": {
+                    "class": "NullableTypeNode",
+                    "type": {
+                        "class": "IdentifierTypeNode",
+                        "name": "Foo",
+                        "attributes": []
+                    },
+                    "attributes": []
+                },
+                "targetType": {
+                    "class": "IdentifierTypeNode",
+                    "name": "Bar",
+                    "attributes": []
+                },
+                "if": {
+                    "class": "IdentifierTypeNode",
+                    "name": "true",
+                    "attributes": []
+                },
+                "else": {
+                    "class": "IdentifierTypeNode",
+                    "name": "false",
+                    "attributes": []
+                },
+                "negated": false,
+                "attributes": []
+            },
+            "expected": "((?Foo) is Bar ? true : false)"
+        },
+        {
+            "name": "13",
+            "node": {
+                "class": "ConditionalTypeNode",
+                "subjectType": {
+                    "class": "UnionTypeNode",
+                    "types": [
+                        {
+                            "class": "IdentifierTypeNode",
+                            "name": "Foo",
+                            "attributes": []
+                        },
+                        {
+                            "class": "IdentifierTypeNode",
+                            "name": "Bar",
+                            "attributes": []
+                        }
+                    ],
+                    "attributes": []
+                },
+                "targetType": {
+                    "class": "IdentifierTypeNode",
+                    "name": "Baz",
+                    "attributes": []
+                },
+                "if": {
+                    "class": "IdentifierTypeNode",
+                    "name": "true",
+                    "attributes": []
+                },
+                "else": {
+                    "class": "IdentifierTypeNode",
+                    "name": "false",
+                    "attributes": []
+                },
+                "negated": false,
+                "attributes": []
+            },
+            "expected": "((Foo|Bar) is Baz ? true : false)"
+        },
+        {
+            "name": "14",
+            "node": {
+                "class": "ConditionalTypeNode",
+                "subjectType": {
+                    "class": "IntersectionTypeNode",
+                    "types": [
+                        {
+                            "class": "IdentifierTypeNode",
+                            "name": "Foo",
+                            "attributes": []
+                        },
+                        {
+                            "class": "IdentifierTypeNode",
+                            "name": "Bar",
+                            "attributes": []
+                        }
+                    ],
+                    "attributes": []
+                },
+                "targetType": {
+                    "class": "IdentifierTypeNode",
+                    "name": "Baz",
+                    "attributes": []
+                },
+                "if": {
+                    "class": "IdentifierTypeNode",
+                    "name": "true",
+                    "attributes": []
+                },
+                "else": {
+                    "class": "IdentifierTypeNode",
+                    "name": "false",
+                    "attributes": []
+                },
+                "negated": false,
+                "attributes": []
+            },
+            "expected": "((Foo&Bar) is Baz ? true : false)"
+        },
+        {
+            "name": "15",
+            "node": {
+                "class": "UnionTypeNode",
+                "types": [
+                    {
+                        "class": "IdentifierTypeNode",
+                        "name": "Foo",
+                        "attributes": []
+                    },
+                    {
+                        "class": "IdentifierTypeNode",
+                        "name": "Bar",
+                        "attributes": []
+                    },
+                    {
+                        "class": "UnionTypeNode",
+                        "types": [
+                            {
+                                "class": "IdentifierTypeNode",
+                                "name": "Baz",
+                                "attributes": []
+                            },
+                            {
+                                "class": "IdentifierTypeNode",
+                                "name": "Lorem",
+                                "attributes": []
+                            }
+                        ],
+                        "attributes": []
+                    }
+                ],
+                "attributes": []
+            },
+            "expected": "Foo|Bar|(Baz|Lorem)"
+        },
+        {
+            "name": "16",
+            "node": {
+                "class": "OffsetAccessTypeNode",
+                "type": {
+                    "class": "ConstTypeNode",
+                    "constExpr": {
+                        "class": "ConstFetchNode",
+                        "className": "self",
+                        "name": "TYPES",
+                        "attributes": []
+                    },
+                    "attributes": []
+                },
+                "offset": {
+                    "class": "IdentifierTypeNode",
+                    "name": "int",
+                    "attributes": []
+                },
+                "attributes": []
+            },
+            "expected": "self::TYPES[int]"
+        },
+        {
+            "name": "17",
+            "node": {
+                "class": "ArrayShapeNode",
+                "items": [
+                    {
+                        "class": "ArrayShapeItemNode",
+                        "keyName": {
+                            "class": "IdentifierTypeNode",
+                            "name": "name",
+                            "attributes": []
+                        },
+                        "optional": false,
+                        "valueType": {
+                            "class": "IdentifierTypeNode",
+                            "name": "string",
+                            "attributes": []
+                        },
+                        "attributes": []
+                    },
+                    {
+                        "class": "ArrayShapeItemNode",
+                        "keyName": {
+                            "class": "ConstExprStringNode",
+                            "value": "Full Name",
+                            "quoteType": 1,
+                            "attributes": []
+                        },
+                        "optional": false,
+                        "valueType": {
+                            "class": "IdentifierTypeNode",
+                            "name": "string",
+                            "attributes": []
+                        },
+                        "attributes": []
+                    }
+                ],
+                "sealed": true,
+                "kind": "array",
+                "unsealedType": null,
+                "attributes": []
+            },
+            "expected": "array{name: string, 'Full Name': string}"
+        },
+        {
+            "name": "18",
+            "node": {
+                "class": "ObjectShapeNode",
+                "items": [
+                    {
+                        "class": "ObjectShapeItemNode",
+                        "keyName": {
+                            "class": "IdentifierTypeNode",
+                            "name": "name",
+                            "attributes": []
+                        },
+                        "optional": false,
+                        "valueType": {
+                            "class": "IdentifierTypeNode",
+                            "name": "string",
+                            "attributes": []
+                        },
+                        "attributes": []
+                    },
+                    {
+                        "class": "ObjectShapeItemNode",
+                        "keyName": {
+                            "class": "ConstExprStringNode",
+                            "value": "Full Name",
+                            "quoteType": 1,
+                            "attributes": []
+                        },
+                        "optional": false,
+                        "valueType": {
+                            "class": "IdentifierTypeNode",
+                            "name": "string",
+                            "attributes": []
+                        },
+                        "attributes": []
+                    }
+                ],
+                "attributes": []
+            },
+            "expected": "object{name: string, 'Full Name': string}"
+        }
+    ],
+    "print_name_nodes": [
+        {
+            "name": "0",
+            "node": {
+                "class": "FullyQualifiedNameNode",
+                "name": "Foo\\Bar",
+                "attributes": []
+            },
+            "expected": "\\Foo\\Bar",
+            "expected_to_string": "\\Foo\\Bar"
+        },
+        {
+            "name": "1",
+            "node": {
+                "class": "RelativeNameNode",
+                "name": "Foo\\Bar",
+                "attributes": []
+            },
+            "expected": "Foo\\Bar",
+            "expected_to_string": "Foo\\Bar"
+        },
+        {
+            "name": "2",
+            "node": {
+                "class": "GenericTypeNode",
+                "type": {
+                    "class": "FullyQualifiedNameNode",
+                    "name": "Foo",
+                    "attributes": []
+                },
+                "genericTypes": [
+                    {
+                        "class": "RelativeNameNode",
+                        "name": "Bar",
+                        "attributes": []
+                    },
+                    {
+                        "class": "IdentifierTypeNode",
+                        "name": "int",
+                        "attributes": []
+                    }
+                ],
+                "variances": [],
+                "attributes": []
+            },
+            "expected": "\\Foo<Bar, int>",
+            "expected_to_string": "\\Foo<Bar, int>"
+        },
+        {
+            "name": "3",
+            "node": {
+                "class": "CallableTypeNode",
+                "identifier": {
+                    "class": "FullyQualifiedNameNode",
+                    "name": "Closure",
+                    "attributes": []
+                },
+                "templateTypes": [],
+                "parameters": [
+                    {
+                        "class": "CallableTypeParameterNode",
+                        "type": {
+                            "class": "FullyQualifiedNameNode",
+                            "name": "Foo",
+                            "attributes": []
+                        },
+                        "isReference": false,
+                        "isVariadic": false,
+                        "parameterName": "$a",
+                        "isOptional": false,
+                        "attributes": []
+                    }
+                ],
+                "returnType": {
+                    "class": "RelativeNameNode",
+                    "name": "Bar",
+                    "attributes": []
+                },
+                "attributes": []
+            },
+            "expected": "\\Closure(\\Foo $a): Bar",
+            "expected_to_string": "\\Closure(\\Foo $a): Bar"
+        },
+        {
+            "name": "4",
+            "node": {
+                "class": "UnionTypeNode",
+                "types": [
+                    {
+                        "class": "FullyQualifiedNameNode",
+                        "name": "Foo",
+                        "attributes": []
+                    },
+                    {
+                        "class": "IdentifierTypeNode",
+                        "name": "null",
+                        "attributes": []
+                    }
+                ],
+                "attributes": []
+            },
+            "expected": "\\Foo|null",
+            "expected_to_string": "(\\Foo | null)"
+        }
+    ],
+    "print_php_doc_node": [
+        {
+            "name": "0",
+            "node": {
+                "class": "PhpDocNode",
+                "children": [
+                    {
+                        "class": "PhpDocTagNode",
+                        "name": "@param",
+                        "value": {
+                            "class": "ParamTagValueNode",
+                            "type": {
+                                "class": "IdentifierTypeNode",
+                                "name": "int",
+                                "attributes": []
+                            },
+                            "isReference": false,
+                            "isVariadic": false,
+                            "parameterName": "$a",
+                            "description": "",
+                            "attributes": []
+                        },
+                        "attributes": []
+                    }
+                ],
+                "attributes": []
+            },
+            "expected": "/**\n * @param int $a\n */"
+        },
+        {
+            "name": "1",
+            "node": {
+                "class": "PhpDocNode",
+                "children": [
+                    {
+                        "class": "PhpDocTextNode",
+                        "text": "First line\nsecond line",
+                        "attributes": []
+                    },
+                    {
+                        "class": "PhpDocTagNode",
+                        "name": "@param",
+                        "value": {
+                            "class": "ParamTagValueNode",
+                            "type": {
+                                "class": "IdentifierTypeNode",
+                                "name": "int",
+                                "attributes": []
+                            },
+                            "isReference": false,
+                            "isVariadic": false,
+                            "parameterName": "$a",
+                            "description": "multi\n  line\n\nwith empty line",
+                            "attributes": []
+                        },
+                        "attributes": []
+                    }
+                ],
+                "attributes": []
+            },
+            "expected": "/**\n * First line\n * second line\n * @param int $a multi\n *   line\n *\n * with empty line\n */"
+        }
+    ],
+    "diff": [
+        {
+            "name": "0",
+            "old": "abc",
+            "new": "abc",
+            "expected": "abc"
+        },
+        {
+            "name": "1",
+            "old": "abc",
+            "new": "abcdef",
+            "expected": "abc+d+e+f"
+        },
+        {
+            "name": "2",
+            "old": "abcdef",
+            "new": "abc",
+            "expected": "abc-d-e-f"
+        },
+        {
+            "name": "3",
+            "old": "abcdef",
+            "new": "abcxyzdef",
+            "expected": "abc+x+y+zdef"
+        },
+        {
+            "name": "4",
+            "old": "axyzb",
+            "new": "ab",
+            "expected": "a-x-y-zb"
+        },
+        {
+            "name": "5",
+            "old": "abcdef",
+            "new": "abxyef",
+            "expected": "ab-c-d+x+yef"
+        },
+        {
+            "name": "6",
+            "old": "abcdef",
+            "new": "cdefab",
+            "expected": "-a-bcdef+a+b"
+        }
+    ],
+    "diff_with_replacements": [
+        {
+            "name": "0",
+            "old": "abcde",
+            "new": "axyze",
+            "expected": "a/bx/cy/dze"
+        },
+        {
+            "name": "1",
+            "old": "abcde",
+            "new": "xbcdy",
+            "expected": "/axbcd/ey"
+        },
+        {
+            "name": "2",
+            "old": "abcde",
+            "new": "axye",
+            "expected": "a-b-c-d+x+ye"
+        },
+        {
+            "name": "3",
+            "old": "abcde",
+            "new": "axyzue",
+            "expected": "a-b-c-d+x+y+z+ue"
+        }
+    ]
+}

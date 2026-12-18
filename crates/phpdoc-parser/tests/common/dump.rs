@@ -35,6 +35,7 @@ pub fn attributes(attributes: &Attributes) -> Value {
                     })
                     .collect(),
             ),
+            AttributeValue::Node(node) => json!({"class": node.view().short_class_name()}),
         };
         out.insert(k.to_owned(), v);
     }

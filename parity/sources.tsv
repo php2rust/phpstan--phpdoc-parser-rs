@@ -14,6 +14,10 @@ crates/phpdoc-parser/src/ast/const_expr.rs	phpstan/phpdoc-parser	src/Ast/ConstEx
 crates/phpdoc-parser/src/ast/const_expr.rs	phpstan/phpdoc-parser	src/Ast/ConstExpr/DoctrineConstExprStringNode.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/src/ast/mod.rs	phpstan/phpdoc-parser	src/Ast/Node.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/src/ast/mod.rs	phpstan/phpdoc-parser	src/Ast/NodeAttributes.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/src/ast/node_traverser.rs	phpstan/phpdoc-parser	src/Ast/NodeTraverser.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/src/ast/node_visitor.rs	phpstan/phpdoc-parser	src/Ast/NodeVisitor.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/src/ast/node_visitor.rs	phpstan/phpdoc-parser	src/Ast/AbstractNodeVisitor.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/src/ast/node_visitor/cloning_visitor.rs	phpstan/phpdoc-parser	src/Ast/NodeVisitor/CloningVisitor.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/src/ast/php_doc/doctrine.rs	phpstan/phpdoc-parser	src/Ast/PhpDoc/Doctrine/DoctrineAnnotation.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/src/ast/php_doc/doctrine.rs	phpstan/phpdoc-parser	src/Ast/PhpDoc/Doctrine/DoctrineArgument.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/src/ast/php_doc/doctrine.rs	phpstan/phpdoc-parser	src/Ast/PhpDoc/Doctrine/DoctrineArray.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
@@ -89,7 +93,13 @@ crates/phpdoc-parser/src/parser/string_unescaper.rs	phpstan/phpdoc-parser	src/Pa
 crates/phpdoc-parser/src/parser/token_iterator.rs	phpstan/phpdoc-parser	src/Parser/TokenIterator.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/src/parser/type_parser.rs	phpstan/phpdoc-parser	src/Parser/TypeParser.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/src/parser_config.rs	phpstan/phpdoc-parser	src/ParserConfig.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/src/printer/differ.rs	phpstan/phpdoc-parser	src/Printer/Differ.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/src/printer/differ.rs	phpstan/phpdoc-parser	src/Printer/DiffElem.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/src/printer/mod.rs	phpstan/phpdoc-parser	src/Printer/Printer.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/ast/attributes/attributes_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Ast/Attributes/AttributesTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/tests/ast/node_traverser_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Ast/NodeTraverserTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/tests/ast/node_visitor/cloning_visitor_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Ast/NodeVisitor/CloningVisitorTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/tests/ast/node_visitor_for_testing.rs	phpstan/phpdoc-parser	tests/PHPStan/Ast/NodeVisitorForTesting.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/ast/to_string/const_expr_to_string_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Ast/ToString/ConstExprToStringTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/ast/to_string/php_doc_to_string_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Ast/ToString/PhpDocToStringTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/ast/to_string/type_to_string_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Ast/ToString/TypeToStringTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
@@ -99,3 +109,5 @@ crates/phpdoc-parser/tests/parser/const_expr_parser_test.rs	phpstan/phpdoc-parse
 crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Parser/PhpDocParserTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/parser/token_iterator_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Parser/TokenIteratorTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/parser/type_parser_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Parser/TypeParserTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/tests/printer/differ_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Printer/DifferTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/tests/printer/printer_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Printer/PrinterTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6

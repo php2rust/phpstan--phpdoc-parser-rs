@@ -3,8 +3,7 @@
 //!
 //! Upstream: none
 
-use std::fmt;
-
+use phpdoc_parser::ast::AnyNode;
 use phpdoc_parser::ast::const_expr::{
     ConstExprArrayItemNode, ConstExprArrayNode, ConstExprFalseNode, ConstExprFloatNode,
     ConstExprIntegerNode, ConstExprNode, ConstExprNullNode, ConstExprStringNode, ConstExprTrueNode,
@@ -422,16 +421,16 @@ pub fn php_doc(v: &Value) -> PhpDocNode {
     PhpDocNode::new(list(&v["children"], child))
 }
 
-/// Any node of the PHPDoc `ToString` tests, as something to print.
-pub fn php_doc_any(v: &Value) -> Box<dyn fmt::Display> {
+/// Any node of the PHPDoc `ToString` tests.
+pub fn php_doc_any(v: &Value) -> AnyNode {
     match v["class"].as_str().expect("class") {
-        "PhpDocNode" => Box::new(php_doc(v)),
-        "PhpDocTagNode" | "PhpDocTextNode" => Box::new(child(v)),
-        "DoctrineAnnotation" => Box::new(doctrine_annotation(v)),
-        "DoctrineArgument" => Box::new(doctrine_argument(v)),
-        "DoctrineArray" => Box::new(doctrine_array(v)),
-        "DoctrineArrayItem" => Box::new(doctrine_array_item(v)),
-        "MethodTagValueParameterNode" => Box::new(method_parameter(v)),
-        _ => Box::new(tag_value(v)),
+        "PhpDocNode" => php_doc(v).into(),
+        "PhpDocTagNode" | "PhpDocTextNode" => child(v).into(),
+        "DoctrineAnnotation" => doctrine_annotation(v).into(),
+        "DoctrineArgument" => doctrine_argument(v).into(),
+        "DoctrineArray" => doctrine_array(v).into(),
+        "DoctrineArrayItem" => doctrine_array_item(v).into(),
+        "MethodTagValueParameterNode" => method_parameter(v).into(),
+        _ => tag_value(v).into(),
     }
 }
