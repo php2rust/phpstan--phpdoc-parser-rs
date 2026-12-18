@@ -24,10 +24,12 @@ providers recorded with `scripts/record.sh type_parser` and
 | `Parser\PhpDocParser` | `parser::PhpDocParser` | `parse()` returns `Err` where PHP throws a `ParserException` before the first tag. |
 | `Ast\PhpDoc\*` | `ast::php_doc` | `PhpDocTagValueNode` is an enum, one variant per class; `PhpDocChildNode` is `Tag` or `Text`. `InvalidTagValueNode::exception()` stands for the magic `$exception` property. |
 | `Ast\PhpDoc\Doctrine\*` | `ast::php_doc::doctrine` | Values and array keys are enums (`DoctrineValue`, `DoctrineArrayKey`). |
+| `Ast\NodeTraverser`, `NodeVisitor`, `AbstractNodeVisitor` | `ast::{NodeTraverser, NodeVisitor, Visit}` | The traverser walks `AnyNode`, an owned node of any class; `AnyNodeRef` borrows one, and `Properties` lists a class's public properties in declaration order. A visitor returns a `Visit` (keep, replace, a list, or one of the `NodeVisitor` constants). PHP's `LogicException`s are `Err(LogicException)` with the same messages; a nested array of nodes cannot be built, so `testInvalidDeepArray` is not applicable. |
+| `Ast\NodeVisitor\CloningVisitor` | `ast::node_visitor::CloningVisitor` | Nodes are values: the `originalNode` attribute holds a copy, and identity (`===`) is equality. |
+| `Printer\Printer`, `Differ`, `DiffElem` | `printer::{Printer, Differ, DiffElem, DiffType}` | `print()` takes any node; `printFormatPreserving()` returns `Err(LogicException)` where PHP throws. The differ is a port of upstream's Myers variant, so ties break the same way. |
 
-Not ported yet: `Printer`, `NodeTraverser` and the visitors. The reprint
-through the `Printer` in `TypeParserTest::testParse` and the `Printer` tests
-of `PhpDocToStringTest` come with the `Printer`.
+Pending: `FuzzyTest` and `GrammarSyncTest` (they need a port of phplrt) and
+`IntegrationPrinterWithPhpParserTest` (it needs a port of nikic/php-parser).
 
 Not applicable: the `var_export()` and `eval()` round trips of PHP objects;
 `PhpDocParserTest::testDoctrine` (it checks doctrine/annotations).

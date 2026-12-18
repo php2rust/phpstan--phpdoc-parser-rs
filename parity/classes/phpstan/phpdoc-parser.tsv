@@ -1,5 +1,5 @@
 # phpstan/phpdoc-parser at 1bc0488cf416c438c4b2194bebf57840f16c1eb6: upstream file	classes	code lines	status	rust files
-src/Ast/AbstractNodeVisitor.php	AbstractNodeVisitor	21	pending	
+src/Ast/AbstractNodeVisitor.php	AbstractNodeVisitor	21	ported	crates/phpdoc-parser/src/ast/node_visitor.rs
 src/Ast/Attribute.php	Attribute	11	ported	crates/phpdoc-parser/src/ast/attribute.rs
 src/Ast/Comment.php	Comment	23	ported	crates/phpdoc-parser/src/ast/comment.rs
 src/Ast/ConstExpr/ConstExprArrayItemNode.php	ConstExprArrayItemNode	32	ported	crates/phpdoc-parser/src/ast/const_expr.rs
@@ -15,9 +15,9 @@ src/Ast/ConstExpr/ConstFetchNode.php	ConstFetchNode	31	ported	crates/phpdoc-pars
 src/Ast/ConstExpr/DoctrineConstExprStringNode.php	DoctrineConstExprStringNode	39	ported	crates/phpdoc-parser/src/ast/const_expr.rs
 src/Ast/Node.php	Node	9	ported	crates/phpdoc-parser/src/ast/mod.rs
 src/Ast/NodeAttributes.php	NodeAttributes	26	ported	crates/phpdoc-parser/src/ast/mod.rs
-src/Ast/NodeTraverser.php	NodeTraverser	212	pending	
-src/Ast/NodeVisitor.php	NodeVisitor	9	pending	
-src/Ast/NodeVisitor/CloningVisitor.php	CloningVisitor	14	pending	
+src/Ast/NodeTraverser.php	NodeTraverser	212	ported	crates/phpdoc-parser/src/ast/node_traverser.rs
+src/Ast/NodeVisitor.php	NodeVisitor	9	ported	crates/phpdoc-parser/src/ast/node_visitor.rs
+src/Ast/NodeVisitor/CloningVisitor.php	CloningVisitor	14	ported	crates/phpdoc-parser/src/ast/node_visitor/cloning_visitor.rs
 src/Ast/PhpDoc/AssertTagMethodValueNode.php	AssertTagMethodValueNode	40	ported	crates/phpdoc-parser/src/ast/php_doc/tag_values.rs
 src/Ast/PhpDoc/AssertTagPropertyValueNode.php	AssertTagPropertyValueNode	40	ported	crates/phpdoc-parser/src/ast/php_doc/tag_values.rs
 src/Ast/PhpDoc/AssertTagValueNode.php	AssertTagValueNode	38	ported	crates/phpdoc-parser/src/ast/php_doc/tag_values.rs
@@ -93,6 +93,6 @@ src/Parser/StringUnescaper.php	StringUnescaper	79	ported	crates/phpdoc-parser/sr
 src/Parser/TokenIterator.php	TokenIterator	316	ported	crates/phpdoc-parser/src/parser/token_iterator.rs
 src/Parser/TypeParser.php	TypeParser	895	ported	crates/phpdoc-parser/src/parser/type_parser.rs
 src/ParserConfig.php	ParserConfig	14	ported	crates/phpdoc-parser/src/parser_config.rs
-src/Printer/DiffElem.php	DiffElem	18	pending	
-src/Printer/Differ.php	Differ	118	pending	
-src/Printer/Printer.php	Printer	938	pending	
+src/Printer/DiffElem.php	DiffElem	18	ported	crates/phpdoc-parser/src/printer/differ.rs
+src/Printer/Differ.php	Differ	118	ported	crates/phpdoc-parser/src/printer/differ.rs
+src/Printer/Printer.php	Printer	938	ported	crates/phpdoc-parser/src/printer/mod.rs
