@@ -3,7 +3,9 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Ast/Type/NameNodeTest.php
 
-use phpdoc_parser::ast::types::{FullyQualifiedNameNode, NameNode, RelativeNameNode};
+use php2rs_phpstan_phpdoc_parser::ast::types::{
+    FullyQualifiedNameNode, NameNode, RelativeNameNode,
+};
 
 #[test]
 fn testFullyQualified() {

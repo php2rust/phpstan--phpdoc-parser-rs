@@ -5,30 +5,34 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Printer/PrinterTest.php
 
-use phpdoc_parser::ParserConfig;
-use phpdoc_parser::ast::const_expr::{
+use php2rs_phpstan_phpdoc_parser::ParserConfig;
+use php2rs_phpstan_phpdoc_parser::ast::const_expr::{
     ConstExprArrayItemNode, ConstExprIntegerNode, ConstExprNode, ConstExprStringNode,
     ConstFetchNode, DoctrineConstExprStringNode, QuoteType,
 };
-use phpdoc_parser::ast::node_visitor::CloningVisitor;
-use phpdoc_parser::ast::php_doc::doctrine::{
+use php2rs_phpstan_phpdoc_parser::ast::node_visitor::CloningVisitor;
+use php2rs_phpstan_phpdoc_parser::ast::php_doc::doctrine::{
     DoctrineArgument, DoctrineArrayItem, DoctrineArrayKey, DoctrineValue,
 };
-use phpdoc_parser::ast::php_doc::{
+use php2rs_phpstan_phpdoc_parser::ast::php_doc::{
     ParamTagValueNode, PhpDocChildNode, PhpDocNode, PhpDocTagNode, PhpDocTagValueNode,
     PhpDocTextNode, ReturnTagValueNode, TemplateTagValueNode, ThrowsTagValueNode,
     TypeAliasImportTagValueNode,
 };
-use phpdoc_parser::ast::types::{
+use php2rs_phpstan_phpdoc_parser::ast::types::{
     ArrayShapeItemKey, ArrayShapeItemNode, ArrayShapeKind, ArrayShapeUnsealedTypeNode,
     CallableTypeParameterNode, ConstTypeNode, FullyQualifiedNameNode, GenericTypeNode,
     IdentifierTypeNode, NullableTypeNode, ObjectShapeItemKey, ObjectShapeItemNode,
     RelativeNameNode, TypeNode, UnionTypeNode, Variance,
 };
-use phpdoc_parser::ast::{AnyNode, Attribute, Comment, Node, NodeTraverser, NodeVisitor, Visit};
-use phpdoc_parser::lexer::Lexer;
-use phpdoc_parser::parser::{ConstExprParser, PhpDocParser, TokenIterator, TypeParser};
-use phpdoc_parser::printer::Printer;
+use php2rs_phpstan_phpdoc_parser::ast::{
+    AnyNode, Attribute, Comment, Node, NodeTraverser, NodeVisitor, Visit,
+};
+use php2rs_phpstan_phpdoc_parser::lexer::Lexer;
+use php2rs_phpstan_phpdoc_parser::parser::{
+    ConstExprParser, PhpDocParser, TokenIterator, TypeParser,
+};
+use php2rs_phpstan_phpdoc_parser::printer::Printer;
 
 use crate::common::{PRINTER, load, rows};
 

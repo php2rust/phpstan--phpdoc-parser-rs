@@ -15,7 +15,7 @@
 use std::fmt;
 use std::sync::LazyLock;
 
-use php_pcre::Pcre;
+use php2rs_compatibility_tools::regex::Pcre;
 
 use crate::ParserConfig;
 

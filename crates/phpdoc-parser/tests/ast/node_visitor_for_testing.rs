@@ -9,7 +9,7 @@
 
 use std::thread;
 
-use phpdoc_parser::ast::{AnyNode, NodeVisitor, Visit};
+use php2rs_phpstan_phpdoc_parser::ast::{AnyNode, NodeVisitor, Visit};
 
 /// What a call was given: a node, or the array of nodes of
 /// `beforeTraverse()` and `afterTraverse()`.

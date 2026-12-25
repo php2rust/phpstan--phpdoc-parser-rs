@@ -28,6 +28,7 @@ use crate::ast::types::{
 };
 use crate::ast::{Attribute, AttributeValue, Node};
 use crate::lexer::TokenKind;
+use crate::stack::with_room;
 
 type Result<T> = result::Result<T, ParserException>;
 
@@ -183,6 +184,10 @@ impl TypeParser {
     }
 
     fn parse_atomic(&self, tokens: &mut TokenIterator) -> Result<TypeNode> {
+        with_room(|| self.parse_atomic_type(tokens))
+    }
+
+    fn parse_atomic_type(&self, tokens: &mut TokenIterator) -> Result<TypeNode> {
         let start = start_of(tokens);
         if tokens.try_consume_token_type(TokenKind::OpenParentheses) {
             tokens.skip_new_line_tokens_and_consume_comments();

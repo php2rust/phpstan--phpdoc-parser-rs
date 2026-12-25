@@ -7,13 +7,13 @@
 
 use std::fmt::Display;
 
-use phpdoc_parser::ParserConfig;
-use phpdoc_parser::ast::AnyNodeRef;
-use phpdoc_parser::lexer::{Lexer, TokenKind};
-use phpdoc_parser::parser::{
+use php2rs_phpstan_phpdoc_parser::ParserConfig;
+use php2rs_phpstan_phpdoc_parser::ast::AnyNodeRef;
+use php2rs_phpstan_phpdoc_parser::lexer::{Lexer, TokenKind};
+use php2rs_phpstan_phpdoc_parser::parser::{
     ConstExprParser, ParserException, PhpDocParser, TokenIterator, TypeParser,
 };
-use phpdoc_parser::printer::Printer;
+use php2rs_phpstan_phpdoc_parser::printer::Printer;
 use serde_json::Value;
 
 use crate::common::GRAMMARS;

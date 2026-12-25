@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use php_value::string::PhpString;
+use php2rs_compatibility_tools::value::string::PhpString;
 
 use super::{Attributes, impl_node, impl_node_enum};
 

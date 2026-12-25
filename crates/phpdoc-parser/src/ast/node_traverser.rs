@@ -15,6 +15,7 @@
 use std::{error, fmt};
 
 use super::{AnyNode, AnyNodeRef, NodeVisitor, PropMut, Visit};
+use crate::stack::with_room;
 
 /// PHP's `LogicException`, with its message.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -89,6 +90,10 @@ impl<'a> NodeTraverser<'a> {
     }
 
     fn traverse_node(&mut self, node: &mut AnyNode) -> Result<(), LogicException> {
+        with_room(|| self.traverse_properties(node))
+    }
+
+    fn traverse_properties(&mut self, node: &mut AnyNode) -> Result<(), LogicException> {
         for (_, prop) in node.props_mut() {
             match prop {
                 PropMut::Scalar => {}

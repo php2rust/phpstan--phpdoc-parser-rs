@@ -10,7 +10,7 @@
 
 use std::{fmt, mem};
 
-use php_value::string::PhpString;
+use php2rs_compatibility_tools::value::string::PhpString;
 
 use super::const_expr::{
     ConstExprArrayItemNode, ConstExprArrayNode, ConstExprFalseNode, ConstExprFloatNode,

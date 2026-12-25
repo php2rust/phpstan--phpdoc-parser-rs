@@ -15,15 +15,15 @@
 
 use std::slice;
 
-use phpdoc_parser::ast::const_expr::{
+use php2rs_phpstan_phpdoc_parser::ast::const_expr::{
     ConstExprFloatNode, ConstExprIntegerNode, ConstExprNode, ConstExprStringNode, QuoteType,
 };
-use phpdoc_parser::ast::php_doc::ReturnTagValueNode;
-use phpdoc_parser::ast::types::{
+use php2rs_phpstan_phpdoc_parser::ast::php_doc::ReturnTagValueNode;
+use php2rs_phpstan_phpdoc_parser::ast::types::{
     ConstTypeNode, IdentifierTypeNode, IntersectionTypeNode, NullableTypeNode, ThisTypeNode,
     TypeNode, UnionTypeNode,
 };
-use phpdoc_parser::ast::{AnyNode, LogicException, NodeTraverser, Visit};
+use php2rs_phpstan_phpdoc_parser::ast::{AnyNode, LogicException, NodeTraverser, Visit};
 use rstest::rstest;
 
 use super::node_visitor_for_testing::{NodeVisitorForTesting, Return, node, nodes};

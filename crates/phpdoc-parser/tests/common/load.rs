@@ -3,17 +3,17 @@
 //!
 //! Upstream: none
 
-use phpdoc_parser::ast::AnyNode;
-use phpdoc_parser::ast::const_expr::{
+use php2rs_phpstan_phpdoc_parser::ast::AnyNode;
+use php2rs_phpstan_phpdoc_parser::ast::const_expr::{
     ConstExprArrayItemNode, ConstExprArrayNode, ConstExprFalseNode, ConstExprFloatNode,
     ConstExprIntegerNode, ConstExprNode, ConstExprNullNode, ConstExprStringNode, ConstExprTrueNode,
     ConstFetchNode, DoctrineConstExprStringNode, QuoteType,
 };
-use phpdoc_parser::ast::php_doc::doctrine::{
+use php2rs_phpstan_phpdoc_parser::ast::php_doc::doctrine::{
     DoctrineAnnotation, DoctrineArgument, DoctrineArray, DoctrineArrayItem, DoctrineArrayKey,
     DoctrineValue,
 };
-use phpdoc_parser::ast::php_doc::{
+use php2rs_phpstan_phpdoc_parser::ast::php_doc::{
     AssertTagMethodValueNode, AssertTagPropertyValueNode, AssertTagValueNode,
     DeprecatedTagValueNode, DoctrineTagValueNode, ExtendsTagValueNode, GenericTagValueNode,
     ImplementsTagValueNode, InvalidTagValueNode, MethodTagValueNode, MethodTagValueParameterNode,
@@ -26,7 +26,7 @@ use phpdoc_parser::ast::php_doc::{
     TemplateTagValueNode, ThrowsTagValueNode, TypeAliasImportTagValueNode, TypeAliasTagValueNode,
     TypelessParamTagValueNode, UsesTagValueNode, VarTagValueNode,
 };
-use phpdoc_parser::ast::types::{
+use php2rs_phpstan_phpdoc_parser::ast::types::{
     ArrayShapeItemKey, ArrayShapeItemNode, ArrayShapeKind, ArrayShapeNode,
     ArrayShapeUnsealedTypeNode, ArrayTypeNode, CallableTypeNode, CallableTypeParameterNode,
     ConditionalTypeForParameterNode, ConditionalTypeNode, ConstTypeNode, FullyQualifiedNameNode,
@@ -34,8 +34,8 @@ use phpdoc_parser::ast::types::{
     ObjectShapeItemKey, ObjectShapeItemNode, ObjectShapeNode, OffsetAccessTypeNode,
     RelativeNameNode, TemplateDeclarationTypeNode, ThisTypeNode, TypeNode, UnionTypeNode, Variance,
 };
-use phpdoc_parser::lexer::TokenKind;
-use phpdoc_parser::parser::ParserException;
+use php2rs_phpstan_phpdoc_parser::lexer::TokenKind;
+use php2rs_phpstan_phpdoc_parser::parser::ParserException;
 use serde_json::Value;
 
 use super::bytes;

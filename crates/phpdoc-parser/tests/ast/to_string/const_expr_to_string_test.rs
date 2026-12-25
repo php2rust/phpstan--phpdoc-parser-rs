@@ -3,8 +3,8 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Ast/ToString/ConstExprToStringTest.php
 
-use phpdoc_parser::ast::const_expr::ConstExprNode;
-use phpdoc_parser::printer::Printer;
+use php2rs_phpstan_phpdoc_parser::ast::const_expr::ConstExprNode;
+use php2rs_phpstan_phpdoc_parser::printer::Printer;
 
 use crate::common::{TYPE_PARSER, load, rows};
 

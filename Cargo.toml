@@ -1,6 +1,8 @@
 [workspace]
 members = [
     "crates/phpdoc-parser",
+    # The old names, forwarding to the crates above.
+    "old-name",
 ]
 resolver = "3"
 
@@ -11,8 +13,7 @@ resolver = "3"
 # override a git source with a local path in an uncommitted
 # .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 rstest = { version = "0.28.0", default-features = false }
 serde_json = "1.0.154"
 

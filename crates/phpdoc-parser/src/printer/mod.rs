@@ -27,6 +27,7 @@ use crate::ast::{
 };
 use crate::lexer::TokenKind;
 use crate::parser::TokenIterator;
+use crate::stack::with_room;
 
 /// `$listInsertionMap`: what goes between the items of a list property.
 fn list_insertion(map_key: &str) -> Option<&'static str> {
@@ -225,6 +226,10 @@ impl Printer {
     /// `print(Node $node)`.
     pub fn print<'a>(&self, node: impl Into<AnyNodeRef<'a>>) -> String {
         let node = node.into();
+        with_room(|| self.print_node(node))
+    }
+
+    fn print_node(&self, node: AnyNodeRef<'_>) -> String {
         match node {
             AnyNodeRef::PhpDocNode(node) => {
                 let children: Vec<String> = node
@@ -522,8 +527,12 @@ impl Printer {
         self.print_type_ref(NodeValue::view(node))
     }
 
-    #[expect(clippy::too_many_lines, reason = "one upstream method")]
     fn print_type_ref(&self, node: AnyNodeRef<'_>) -> String {
+        with_room(|| self.print_type_node(node))
+    }
+
+    #[expect(clippy::too_many_lines, reason = "one upstream method")]
+    fn print_type_node(&self, node: AnyNodeRef<'_>) -> String {
         match node {
             AnyNodeRef::ArrayShapeNode(node) => {
                 let mut items: Vec<String> = node.items.iter().map(|i| self.print(i)).collect();

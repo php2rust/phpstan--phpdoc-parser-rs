@@ -4,10 +4,10 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Parser/GrammarSyncTest.php
 
-use phpdoc_parser::ParserConfig;
-use phpdoc_parser::ast::{AnyNode, NodeTraverser, NodeVisitor, Visit};
-use phpdoc_parser::lexer::{Lexer, TokenKind};
-use phpdoc_parser::parser::{
+use php2rs_phpstan_phpdoc_parser::ParserConfig;
+use php2rs_phpstan_phpdoc_parser::ast::{AnyNode, NodeTraverser, NodeVisitor, Visit};
+use php2rs_phpstan_phpdoc_parser::lexer::{Lexer, TokenKind};
+use php2rs_phpstan_phpdoc_parser::parser::{
     ConstExprParser, ParserException, PhpDocParser, TokenIterator, TypeParser,
 };
 

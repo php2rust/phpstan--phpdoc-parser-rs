@@ -3,7 +3,7 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Printer/DifferTest.php
 
-use phpdoc_parser::printer::{DiffElem, DiffType, Differ};
+use php2rs_phpstan_phpdoc_parser::printer::{DiffElem, DiffType, Differ};
 
 use crate::common::{PRINTER, rows};
 

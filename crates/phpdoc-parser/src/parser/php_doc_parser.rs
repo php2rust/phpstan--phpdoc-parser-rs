@@ -32,6 +32,7 @@ use crate::ast::php_doc::{
 use crate::ast::types::{IdentifierTypeNode, InvalidTypeNode, TypeNode};
 use crate::ast::{Attribute, Node};
 use crate::lexer::TokenKind;
+use crate::stack::with_room;
 
 type Result<T> = result::Result<T, ParserException>;
 
@@ -642,6 +643,10 @@ impl PhpDocParser {
     }
 
     fn parse_doctrine_argument_value(&self, tokens: &mut TokenIterator) -> Result<DoctrineValue> {
+        with_room(|| self.parse_doctrine_value(tokens))
+    }
+
+    fn parse_doctrine_value(&self, tokens: &mut TokenIterator) -> Result<DoctrineValue> {
         let start = start_of(tokens);
         if tokens.is_current_token_type(&[TokenKind::PhpdocTag, TokenKind::DoctrineTag]) {
             let name = tokens.current_token_value().to_owned();

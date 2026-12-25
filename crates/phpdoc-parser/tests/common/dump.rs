@@ -5,19 +5,19 @@
 use std::fmt::Write as _;
 use std::str;
 
-use phpdoc_parser::ast::const_expr::{ConstExprArrayItemNode, ConstExprNode};
-use phpdoc_parser::ast::php_doc::doctrine::{
+use php2rs_phpstan_phpdoc_parser::ast::const_expr::{ConstExprArrayItemNode, ConstExprNode};
+use php2rs_phpstan_phpdoc_parser::ast::php_doc::doctrine::{
     DoctrineAnnotation, DoctrineArrayItem, DoctrineArrayKey, DoctrineValue,
 };
-use phpdoc_parser::ast::php_doc::{
+use php2rs_phpstan_phpdoc_parser::ast::php_doc::{
     MethodTagValueParameterNode, PhpDocChildNode, PhpDocNode, PhpDocTagNode, PhpDocTagValueNode,
     TemplateTagValueNode,
 };
-use phpdoc_parser::ast::types::{
+use php2rs_phpstan_phpdoc_parser::ast::types::{
     ArrayShapeItemKey, ArrayShapeItemNode, ArrayShapeUnsealedTypeNode, CallableTypeParameterNode,
     GenericTypeNode, IdentifierTypeNode, ObjectShapeItemKey, ObjectShapeItemNode, TypeNode,
 };
-use phpdoc_parser::ast::{AttributeValue, Attributes, Node};
+use php2rs_phpstan_phpdoc_parser::ast::{AttributeValue, Attributes, Node};
 use serde_json::{Map, Value, json};
 
 /// The attributes as JSON.

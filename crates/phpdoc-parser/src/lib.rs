@@ -13,5 +13,6 @@ pub mod lexer;
 pub mod parser;
 mod parser_config;
 pub mod printer;
+mod stack;
 
 pub use parser_config::ParserConfig;
