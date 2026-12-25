@@ -4,9 +4,9 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Ast/NodeVisitor/CloningVisitorTest.php
 
-use phpdoc_parser::ast::node_visitor::CloningVisitor;
-use phpdoc_parser::ast::types::{IdentifierTypeNode, NullableTypeNode, TypeNode};
-use phpdoc_parser::ast::{AnyNode, Attribute, Node, NodeTraverser};
+use php2rs_phpstan_phpdoc_parser::ast::node_visitor::CloningVisitor;
+use php2rs_phpstan_phpdoc_parser::ast::types::{IdentifierTypeNode, NullableTypeNode, TypeNode};
+use php2rs_phpstan_phpdoc_parser::ast::{AnyNode, Attribute, Node, NodeTraverser};
 
 #[test]
 fn testVisitor() {

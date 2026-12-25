@@ -10,12 +10,14 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Parser/TypeParserTest.php
 
-use phpdoc_parser::ParserConfig;
-use phpdoc_parser::ast::Attribute;
-use phpdoc_parser::ast::types::TypeNode;
-use phpdoc_parser::lexer::Lexer;
-use phpdoc_parser::parser::{ConstExprParser, ParserException, TokenIterator, TypeParser};
-use phpdoc_parser::printer::Printer;
+use php2rs_phpstan_phpdoc_parser::ParserConfig;
+use php2rs_phpstan_phpdoc_parser::ast::Attribute;
+use php2rs_phpstan_phpdoc_parser::ast::types::TypeNode;
+use php2rs_phpstan_phpdoc_parser::lexer::Lexer;
+use php2rs_phpstan_phpdoc_parser::parser::{
+    ConstExprParser, ParserException, TokenIterator, TypeParser,
+};
+use php2rs_phpstan_phpdoc_parser::printer::Printer;
 use serde_json::Value;
 
 use crate::common::{Keep, TYPE_PARSER, dump, nodes, rows, strip};

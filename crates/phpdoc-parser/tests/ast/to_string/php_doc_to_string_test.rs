@@ -4,7 +4,7 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Ast/ToString/PhpDocToStringTest.php
 
-use phpdoc_parser::printer::Printer;
+use php2rs_phpstan_phpdoc_parser::printer::Printer;
 
 use crate::common::{PHP_DOC_PARSER, load, rows};
 

@@ -2,11 +2,13 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Ast/Attributes/AttributesTest.php
 
-use phpdoc_parser::ParserConfig;
-use phpdoc_parser::ast::php_doc::PhpDocNode;
-use phpdoc_parser::ast::{AttributeValue, Node};
-use phpdoc_parser::lexer::Lexer;
-use phpdoc_parser::parser::{ConstExprParser, PhpDocParser, TokenIterator, TypeParser};
+use php2rs_phpstan_phpdoc_parser::ParserConfig;
+use php2rs_phpstan_phpdoc_parser::ast::php_doc::PhpDocNode;
+use php2rs_phpstan_phpdoc_parser::ast::{AttributeValue, Node};
+use php2rs_phpstan_phpdoc_parser::lexer::Lexer;
+use php2rs_phpstan_phpdoc_parser::parser::{
+    ConstExprParser, PhpDocParser, TokenIterator, TypeParser,
+};
 use rstest::{fixture, rstest};
 
 /// `setUp()`.

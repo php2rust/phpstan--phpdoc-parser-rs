@@ -14,6 +14,7 @@ use crate::ast::const_expr::{
 };
 use crate::ast::{Attribute, Node};
 use crate::lexer::TokenKind;
+use crate::stack::with_room;
 
 /// `ConstExprParser`.
 #[derive(Debug, Clone, Default)]
@@ -43,11 +44,15 @@ impl ConstExprParser {
     }
 
     /// `parse($tokens)`.
+    pub fn parse(&self, tokens: &mut TokenIterator) -> Result<ConstExprNode, ParserException> {
+        with_room(|| self.parse_expr(tokens))
+    }
+
     #[expect(
         clippy::too_many_lines,
         reason = "one upstream method, kept in one piece"
     )]
-    pub fn parse(&self, tokens: &mut TokenIterator) -> Result<ConstExprNode, ParserException> {
+    fn parse_expr(&self, tokens: &mut TokenIterator) -> Result<ConstExprNode, ParserException> {
         let start_line = tokens.current_token_line();
         let start_index = tokens.current_token_index();
         if tokens.is_current_token_type(&[TokenKind::Float]) {

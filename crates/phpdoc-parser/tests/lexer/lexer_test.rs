@@ -4,9 +4,9 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Lexer/LexerTest.php
 
-use php_pcre::Pcre;
-use phpdoc_parser::ParserConfig;
-use phpdoc_parser::lexer::{Lexer, TOKEN_PATTERNS, TokenKind, token_regexp};
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_phpstan_phpdoc_parser::ParserConfig;
+use php2rs_phpstan_phpdoc_parser::lexer::{Lexer, TOKEN_PATTERNS, TokenKind, token_regexp};
 
 #[test]
 fn testTokenPatternsHaveNoCapturingGroups() {

@@ -12,6 +12,7 @@
 
 mod ast;
 mod common;
+mod deep_nesting;
 mod lexer;
 mod parser;
 mod printer;

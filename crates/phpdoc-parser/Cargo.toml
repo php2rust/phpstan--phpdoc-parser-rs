@@ -1,26 +1,31 @@
 [package]
-name = "phpstan-phpdoc-parser"
-version = "0.1.0"
+name = "php2rs-phpstan-phpdoc-parser"
+# This crate's own version, then the version of phpstan/phpdoc-parser it ports.
+version = "0.1.0+2.6.1"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of phpstan/phpdoc-parser"
+description = "Port of phpstan/phpdoc-parser to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/phpstan--phpdoc-parser-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "phpdoc", "parser"]
+include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs).
 autotests = false
-
-[lib]
-name = "phpdoc_parser"
 
 [[test]]
 name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
-php-pcre = { workspace = true }
-php-value = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["regex", "value"] }
+# Stack space for deeply nested types (src/stack.rs), as in symfony-rs.
+stacker = "0.1.25"
 
 [dev-dependencies]
-php-pcre = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["regex"] }
 rstest = { workspace = true }
 serde_json = { workspace = true }
 

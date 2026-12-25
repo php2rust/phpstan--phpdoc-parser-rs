@@ -106,8 +106,11 @@ crates/phpdoc-parser/tests/ast/to_string/type_to_string_test.rs	phpstan/phpdoc-p
 crates/phpdoc-parser/tests/ast/types/name_node_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Ast/Type/NameNodeTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/lexer/lexer_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Lexer/LexerTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/parser/const_expr_parser_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Parser/ConstExprParserTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/tests/parser/fuzzy_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Parser/FuzzyTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/tests/parser/grammar_sync_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Parser/GrammarSyncTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Parser/PhpDocParserTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/parser/token_iterator_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Parser/TokenIteratorTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/parser/type_parser_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Parser/TypeParserTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/printer/differ_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Printer/DifferTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
+crates/phpdoc-parser/tests/printer/integration_printer_with_php_parser_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Printer/IntegrationPrinterWithPhpParserTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6
 crates/phpdoc-parser/tests/printer/printer_test.rs	phpstan/phpdoc-parser	tests/PHPStan/Printer/PrinterTest.php	1bc0488cf416c438c4b2194bebf57840f16c1eb6

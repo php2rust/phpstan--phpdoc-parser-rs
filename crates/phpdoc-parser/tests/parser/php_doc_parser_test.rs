@@ -9,12 +9,14 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Parser/PhpDocParserTest.php
 
-use phpdoc_parser::ParserConfig;
-use phpdoc_parser::ast::php_doc::{PhpDocChildNode, PhpDocNode, PhpDocTagValueNode};
-use phpdoc_parser::ast::types::TypeNode;
-use phpdoc_parser::ast::{Attribute, AttributeValue, Node};
-use phpdoc_parser::lexer::{Lexer, TokenKind};
-use phpdoc_parser::parser::{ConstExprParser, PhpDocParser, TokenIterator, TypeParser};
+use php2rs_phpstan_phpdoc_parser::ParserConfig;
+use php2rs_phpstan_phpdoc_parser::ast::php_doc::{PhpDocChildNode, PhpDocNode, PhpDocTagValueNode};
+use php2rs_phpstan_phpdoc_parser::ast::types::TypeNode;
+use php2rs_phpstan_phpdoc_parser::ast::{Attribute, AttributeValue, Node};
+use php2rs_phpstan_phpdoc_parser::lexer::{Lexer, TokenKind};
+use php2rs_phpstan_phpdoc_parser::parser::{
+    ConstExprParser, PhpDocParser, TokenIterator, TypeParser,
+};
 use serde_json::Value;
 
 use crate::common::{Keep, PHP_DOC_PARSER, dump, nodes, rows, strip};

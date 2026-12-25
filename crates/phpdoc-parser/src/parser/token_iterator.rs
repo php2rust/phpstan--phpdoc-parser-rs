@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use std::mem;
 use std::sync::LazyLock;
 
-use php_pcre::Pcre;
+use php2rs_compatibility_tools::regex::Pcre;
 
 use super::ParserException;
 use crate::ast::Comment;

@@ -209,9 +209,9 @@ macro_rules! impl_node_enum {
 
         impl ::std::fmt::Display for $ty {
             fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-                match self {
+                $crate::stack::with_room(|| match self {
                     $(Self::$variant(node) => ::std::fmt::Display::fmt(node, f),)+
-                }
+                })
             }
         }
     };

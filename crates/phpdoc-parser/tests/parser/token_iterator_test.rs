@@ -3,9 +3,11 @@
 //!
 //! Upstream: phpstan/phpdoc-parser tests/PHPStan/Parser/TokenIteratorTest.php
 
-use phpdoc_parser::ParserConfig;
-use phpdoc_parser::lexer::{Lexer, TokenKind};
-use phpdoc_parser::parser::{ConstExprParser, PhpDocParser, TokenIterator, TypeParser};
+use php2rs_phpstan_phpdoc_parser::ParserConfig;
+use php2rs_phpstan_phpdoc_parser::lexer::{Lexer, TokenKind};
+use php2rs_phpstan_phpdoc_parser::parser::{
+    ConstExprParser, PhpDocParser, TokenIterator, TypeParser,
+};
 
 use crate::common::{PHP_DOC_PARSER, rows};
 

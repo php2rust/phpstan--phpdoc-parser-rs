@@ -1,7 +1,7 @@
-# phpstan-phpdoc-parser
+# php2rs-phpstan-phpdoc-parser
 
 A Rust port of [phpstan/phpdoc-parser](https://github.com/phpstan/phpdoc-parser)
-2.6.1 (`parity/packages.tsv`). Library name: `phpdoc_parser`.
+2.6.1 (`parity/packages.tsv`).
 
 ## Contract
 
@@ -28,8 +28,14 @@ providers recorded with `scripts/record.sh type_parser` and
 | `Ast\NodeVisitor\CloningVisitor` | `ast::node_visitor::CloningVisitor` | Nodes are values: the `originalNode` attribute holds a copy, and identity (`===`) is equality. |
 | `Printer\Printer`, `Differ`, `DiffElem` | `printer::{Printer, Differ, DiffElem, DiffType}` | `print()` takes any node; `printFormatPreserving()` returns `Err(LogicException)` where PHP throws. The differ is a port of upstream's Myers variant, so ties break the same way. |
 
-Pending: `FuzzyTest` and `GrammarSyncTest` (they need a port of phplrt) and
-`IntegrationPrinterWithPhpParserTest` (it needs a port of nikic/php-parser).
+`FuzzyTest`, `GrammarSyncTest` and `IntegrationPrinterWithPhpParserTest` use
+phplrt and nikic/php-parser, which are not ported. What these tools give the
+tests is recorded from PHP with `scripts/record.sh grammars`: 6,000 inputs
+that upstream's fuzzer writes, the grammars' verdicts on 801 inputs, and the
+places of the doc comments.
 
 Not applicable: the `var_export()` and `eval()` round trips of PHP objects;
 `PhpDocParserTest::testDoctrine` (it checks doctrine/annotations).
+
+The differences from PHP, with their reasons and tests, are in
+[differences.md](https://github.com/php2rust/phpstan--phpdoc-parser-rs/blob/main/docs/differences.md).

@@ -25,6 +25,11 @@ pub static PRINTER: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../data/printer.json")).expect("recorded JSON")
 });
 
+/// `tests/data/grammars.json`.
+pub static GRAMMARS: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../data/grammars.json")).expect("recorded JSON")
+});
+
 /// The rows of one section of a recording.
 pub fn rows<'a>(data: &'a Value, section: &str) -> &'a [Value] {
     data[section].as_array().map_or(&[], Vec::as_slice)
