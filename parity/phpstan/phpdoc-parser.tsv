@@ -28,12 +28,12 @@ tests/PHPStan/Ast/Type/NameNodeTest.php	NameNodeTest::testSetState	n/a: var_expo
 tests/PHPStan/Lexer/LexerTest.php	LexerTest::testTokenPatternsHaveNoCapturingGroups	ported	crates/phpdoc-parser/tests/lexer/lexer_test.rs::testTokenPatternsHaveNoCapturingGroups
 tests/PHPStan/Parser/ConstExprParserTest.php	ConstExprParserTest::testParse	ported	crates/phpdoc-parser/tests/parser/const_expr_parser_test.rs::testParse
 tests/PHPStan/Parser/ConstExprParserTest.php	ConstExprParserTest::testVerifyAttributes	ported	crates/phpdoc-parser/tests/parser/const_expr_parser_test.rs::testVerifyAttributes
-tests/PHPStan/Parser/FuzzyTest.php	FuzzyTest::testConstExprParser	pending	
-tests/PHPStan/Parser/FuzzyTest.php	FuzzyTest::testPhpDocParser	pending	
-tests/PHPStan/Parser/FuzzyTest.php	FuzzyTest::testTypeParser	pending	
-tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testConstantExprGrammarReadsWhatConstExprParserReads	pending	
-tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testPhpDocGrammarReadsWhatPhpDocParserReads	pending	
-tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testTypeGrammarReadsWhatTypeParserReads	pending	
+tests/PHPStan/Parser/FuzzyTest.php	FuzzyTest::testConstExprParser	ported	crates/phpdoc-parser/tests/parser/fuzzy_test.rs::testConstExprParser
+tests/PHPStan/Parser/FuzzyTest.php	FuzzyTest::testPhpDocParser	ported	crates/phpdoc-parser/tests/parser/fuzzy_test.rs::testPhpDocParser
+tests/PHPStan/Parser/FuzzyTest.php	FuzzyTest::testTypeParser	ported	crates/phpdoc-parser/tests/parser/fuzzy_test.rs::testTypeParser
+tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testConstantExprGrammarReadsWhatConstExprParserReads	ported	crates/phpdoc-parser/tests/parser/grammar_sync_test.rs::testConstantExprGrammarReadsWhatConstExprParserReads
+tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testPhpDocGrammarReadsWhatPhpDocParserReads	ported	crates/phpdoc-parser/tests/parser/grammar_sync_test.rs::testPhpDocGrammarReadsWhatPhpDocParserReads
+tests/PHPStan/Parser/GrammarSyncTest.php	GrammarSyncTest::testTypeGrammarReadsWhatTypeParserReads	ported	crates/phpdoc-parser/tests/parser/grammar_sync_test.rs::testTypeGrammarReadsWhatTypeParserReads
 tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testBug132	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testBug132
 tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testCommentInsideGenericTypeIsAlwaysFlushed	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testCommentInsideGenericTypeIsAlwaysFlushed
 tests/PHPStan/Parser/PhpDocParserTest.php	PhpDocParserTest::testDeepNodesLinesAndIndexes	ported	crates/phpdoc-parser/tests/parser/php_doc_parser_test.rs::testDeepNodesLinesAndIndexes
@@ -52,7 +52,7 @@ tests/PHPStan/Parser/TypeParserTest.php	TypeParserTest::testParse	ported	crates/
 tests/PHPStan/Parser/TypeParserTest.php	TypeParserTest::testVerifyAttributes	ported	crates/phpdoc-parser/tests/parser/type_parser_test.rs::testVerifyAttributes
 tests/PHPStan/Printer/DifferTest.php	DifferTest::testDiff	ported	crates/phpdoc-parser/tests/printer/differ_test.rs::testDiff
 tests/PHPStan/Printer/DifferTest.php	DifferTest::testDiffWithReplacements	ported	crates/phpdoc-parser/tests/printer/differ_test.rs::testDiffWithReplacements
-tests/PHPStan/Printer/IntegrationPrinterWithPhpParserTest.php	IntegrationPrinterWithPhpParserTest::testPrint	pending	
+tests/PHPStan/Printer/IntegrationPrinterWithPhpParserTest.php	IntegrationPrinterWithPhpParserTest::testPrint	ported	crates/phpdoc-parser/tests/printer/integration_printer_with_php_parser_test.rs::testPrint
 tests/PHPStan/Printer/PrinterTest.php	PrinterTest::testPrintFormatPreserving	ported	crates/phpdoc-parser/tests/printer/printer_test.rs::testPrintFormatPreserving
 tests/PHPStan/Printer/PrinterTest.php	PrinterTest::testPrintFormatPreservingNameNodes	ported	crates/phpdoc-parser/tests/printer/printer_test.rs::testPrintFormatPreservingNameNodes
 tests/PHPStan/Printer/PrinterTest.php	PrinterTest::testPrintNameNodes	ported	crates/phpdoc-parser/tests/printer/printer_test.rs::testPrintNameNodes
