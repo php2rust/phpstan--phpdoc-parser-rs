@@ -6,7 +6,7 @@ reason, and the test that fixes the behaviour of the port. "Types" in the last c
 means that the compiler enforces it.
 
 Review: tests and source compared with the PHP source on 2026-12-26
-(`parity/ported-test-audit.tsv`). Not yet approved by the owner.
+(`parity/ported-test-audit.tsv`). Approved by the owner on 2026-12-26.
 
 | No. | In PHP | In this port | Reason | Test |
 |---|---|---|---|---|
