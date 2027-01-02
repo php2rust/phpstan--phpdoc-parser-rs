@@ -99,7 +99,7 @@ fn parentheses_list(map_key: &str) -> Option<&'static [&'static str]> {
     }
 }
 
-/// `Printer`.
+/// `Printer`: writes a syntax tree as text.
 #[derive(Debug, Clone)]
 pub struct Printer {
     /// Newline, indentation and asterisk at the start of a PHPDoc line,

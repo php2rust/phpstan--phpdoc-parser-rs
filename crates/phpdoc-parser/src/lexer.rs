@@ -320,7 +320,8 @@ pub fn token_regexp() -> String {
 static REGEXP: LazyLock<Result<Pcre, String>> =
     LazyLock::new(|| Pcre::new(token_regexp().as_bytes()).map_err(|e| e.to_string()));
 
-/// `PHPStan\PhpDocParser\Lexer\Lexer`.
+/// `PHPStan\PhpDocParser\Lexer\Lexer`: splits a PHPDoc comment or a type into
+/// tokens.
 #[derive(Debug, Clone, Default)]
 pub struct Lexer {
     #[expect(dead_code, reason = "upstream keeps the config but does not read it")]

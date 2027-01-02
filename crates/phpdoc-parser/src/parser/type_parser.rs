@@ -35,7 +35,7 @@ type Result<T> = result::Result<T, ParserException>;
 /// Reads a template tag's description from the tokens.
 pub type DescriptionParser<'a> = &'a mut dyn FnMut(&mut TokenIterator) -> Result<String>;
 
-/// `TypeParser`.
+/// `TypeParser`: parses a PHPDoc type, such as `array<int, string>|null`.
 #[derive(Debug, Clone, Default)]
 pub struct TypeParser {
     config: ParserConfig,
@@ -89,7 +89,7 @@ impl TypeParser {
         }
     }
 
-    /// `parse($tokens)`.
+    /// `parse($tokens)`: one type. The tokens after it stay in `tokens`.
     pub fn parse(&self, tokens: &mut TokenIterator) -> Result<TypeNode> {
         let start = start_of(tokens);
         let mut r#type;

@@ -296,7 +296,7 @@ impl PhpDocNode {
             .collect()
     }
 
-    /// `getTagsByName($tagName)`.
+    /// `getTagsByName($tagName)`: the name includes the `@`.
     #[must_use]
     pub fn get_tags_by_name(&self, tag_name: &str) -> Vec<&PhpDocTagNode> {
         self.get_tags()
