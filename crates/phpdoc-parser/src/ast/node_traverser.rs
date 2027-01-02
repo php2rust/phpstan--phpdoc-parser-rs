@@ -29,7 +29,8 @@ impl fmt::Display for LogicException {
 
 impl error::Error for LogicException {}
 
-/// `NodeTraverser`.
+/// `NodeTraverser`: goes through a syntax tree and calls its visitors before
+/// and after the children of each node.
 pub struct NodeTraverser<'a> {
     visitors: Vec<&'a mut dyn NodeVisitor>,
     stop_traversal: bool,

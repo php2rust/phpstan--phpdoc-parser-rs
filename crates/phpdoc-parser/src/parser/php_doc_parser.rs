@@ -58,7 +58,7 @@ fn trim_space_tab(text: &str) -> &str {
     text.trim_matches([' ', '\t'])
 }
 
-/// `PhpDocParser`.
+/// `PhpDocParser`: parses a whole PHPDoc comment.
 #[derive(Debug, Clone)]
 pub struct PhpDocParser {
     config: ParserConfig,

@@ -6,8 +6,42 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 
 # php2rs-phpstan-phpdoc-parser
 
-A Rust port of [phpstan/phpdoc-parser](https://github.com/phpstan/phpdoc-parser)
-2.6.1 (`parity/packages.tsv`).
+An unofficial Rust port of
+[phpstan/phpdoc-parser](https://github.com/phpstan/phpdoc-parser) 2.6.1: a
+lexer and parsers for PHPDoc comments and PHPDoc types, their syntax tree and
+a printer.
+
+[Documentation](https://docs.rs/php2rs-phpstan-phpdoc-parser) ·
+[Source](https://github.com/php2rust/phpstan--phpdoc-parser-rs/tree/main/crates/phpdoc-parser) ·
+[Original PHP package](https://github.com/phpstan/phpdoc-parser)
+
+```toml
+[dependencies]
+php2rs-phpstan-phpdoc-parser = "0.1.0"
+```
+
+```rust
+use php2rs_phpstan_phpdoc_parser::ParserConfig;
+use php2rs_phpstan_phpdoc_parser::lexer::Lexer;
+use php2rs_phpstan_phpdoc_parser::parser::{
+    ConstExprParser, PhpDocParser, TokenIterator, TypeParser,
+};
+
+let config = ParserConfig::default();
+let constants = ConstExprParser::new(config);
+let types = TypeParser::new(config, constants.clone());
+let parser = PhpDocParser::new(config, types, constants);
+
+let tokens = Lexer::new(config).tokenize("/** @param array<int, string> $names */");
+let comment = parser.parse(&mut TokenIterator::new(tokens, 0))?;
+
+let parameters = comment.get_param_tag_values("@param");
+assert_eq!(parameters[0].parameter_name, "$names");
+assert_eq!(parameters[0].r#type.to_string(), "array<int, string>");
+```
+
+Not affiliated with or endorsed by the PHPStan project. MIT, as the original:
+see LICENSE and LICENSE-UPSTREAM for the licenses and copyright notices.
 
 ## Contract
 

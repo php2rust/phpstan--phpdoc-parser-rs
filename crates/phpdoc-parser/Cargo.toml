@@ -3,14 +3,16 @@ name = "php2rs-phpstan-phpdoc-parser"
 # This crate's own version, then the version of phpstan/phpdoc-parser it ports.
 version = "0.1.0+2.6.1"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of phpstan/phpdoc-parser to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of phpstan/phpdoc-parser: a lexer and parsers for PHPDoc comments and PHPDoc types, their syntax tree and a printer. Part of https://php2rust.io. Source: https://github.com/php2rust/phpstan--phpdoc-parser-rs. Original: https://github.com/phpstan/phpdoc-parser"
 repository = "https://github.com/php2rust/phpstan--phpdoc-parser-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "phpdoc", "parser"]
+categories = ["parser-implementations", "development-tools"]
 include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs).
 autotests = false

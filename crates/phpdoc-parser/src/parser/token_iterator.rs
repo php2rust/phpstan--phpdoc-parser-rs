@@ -13,7 +13,8 @@ use super::ParserException;
 use crate::ast::Comment;
 use crate::lexer::{Token, TokenKind};
 
-/// `TokenIterator`.
+/// `TokenIterator`: the tokens with a position. Horizontal white space is
+/// skipped.
 #[derive(Debug, Clone)]
 pub struct TokenIterator {
     tokens: Vec<Token>,
@@ -115,7 +116,7 @@ impl TokenIterator {
         offsets.get(self.index).copied().unwrap_or(0)
     }
 
-    /// `currentTokenLine()`.
+    /// `currentTokenLine()`: from 1.
     #[must_use]
     pub fn current_token_line(&self) -> usize {
         self.token(self.index).line
@@ -127,7 +128,8 @@ impl TokenIterator {
         self.index
     }
 
-    /// `endIndexOfLastRelevantToken()`.
+    /// `endIndexOfLastRelevantToken()`: the last token before the current one
+    /// that is not skipped.
     #[must_use]
     pub fn end_index_of_last_relevant_token(&self) -> usize {
         let mut end_index = self.index.saturating_sub(1);
@@ -164,7 +166,8 @@ impl TokenIterator {
             .is_some_and(|t| t.kind == TokenKind::HorizontalWs)
     }
 
-    /// `consumeTokenType($tokenType)`.
+    /// `consumeTokenType($tokenType)`: goes to the next token, or gives an
+    /// error when the current token has another type.
     pub fn consume_token_type(&mut self, token_type: TokenKind) -> Result<(), ParserException> {
         if self.current_token_type() != token_type {
             return Err(self.error(token_type, None));
@@ -176,7 +179,8 @@ impl TokenIterator {
         Ok(())
     }
 
-    /// `consumeTokenValue($tokenType, $tokenValue)`.
+    /// `consumeTokenValue($tokenType, $tokenValue)`: goes to the next token, or
+    /// gives an error when the current token is another one.
     pub fn consume_token_value(
         &mut self,
         token_type: TokenKind,
@@ -189,7 +193,8 @@ impl TokenIterator {
         Ok(())
     }
 
-    /// `tryConsumeTokenValue($tokenValue)`.
+    /// `tryConsumeTokenValue($tokenValue)`: goes to the next token if the
+    /// current one has this value, and tells if it did.
     pub fn try_consume_token_value(&mut self, token_value: &str) -> bool {
         if self.current_token_value() != token_value {
             return false;
@@ -198,12 +203,13 @@ impl TokenIterator {
         true
     }
 
-    /// `flushComments()`.
+    /// `flushComments()`: the comments that were read since the last call.
     pub fn flush_comments(&mut self) -> Vec<Comment> {
         mem::take(&mut self.comments)
     }
 
-    /// `tryConsumeTokenType($tokenType)`.
+    /// `tryConsumeTokenType($tokenType)`: goes to the next token if the current
+    /// one has this type, and tells if it did.
     pub fn try_consume_token_type(&mut self, token_type: TokenKind) -> bool {
         if self.current_token_type() != token_type {
             return false;
@@ -304,32 +310,34 @@ impl TokenIterator {
         }
     }
 
-    /// `addEndOfLineToSkippedTokens()`.
+    /// `addEndOfLineToSkippedTokens()`: after this, ends of lines are skipped
+    /// too.
     pub const fn add_end_of_line_to_skipped_tokens(&mut self) {
         self.skipped_token_types = SKIP_WS_EOL;
     }
 
-    /// `removeEndOfLineFromSkippedTokens()`.
+    /// `removeEndOfLineFromSkippedTokens()`: after this, only horizontal white
+    /// space is skipped.
     pub const fn remove_end_of_line_from_skipped_tokens(&mut self) {
         self.skipped_token_types = SKIP_WS;
     }
 
-    /// `forwardToTheEnd()`.
+    /// `forwardToTheEnd()`: goes to the `TOKEN_END` token.
     pub const fn forward_to_the_end(&mut self) {
         self.index = self.tokens.len().saturating_sub(1);
     }
 
-    /// `pushSavePoint()`.
+    /// `pushSavePoint()`: keeps the position, for a [`Self::rollback`].
     pub fn push_save_point(&mut self) {
         self.save_points.push((self.index, self.comments.clone()));
     }
 
-    /// `dropSavePoint()`.
+    /// `dropSavePoint()`: forgets the last save point and keeps the position.
     pub fn drop_save_point(&mut self) {
         self.save_points.pop();
     }
 
-    /// `rollback()`.
+    /// `rollback()`: goes back to the last save point and forgets it.
     pub fn rollback(&mut self) {
         if let Some((index, comments)) = self.save_points.pop() {
             self.index = index;
@@ -414,13 +422,15 @@ impl TokenIterator {
         indexes.get(name).is_some_and(|&index| index >= self.index)
     }
 
-    /// `getDetectedNewline()`.
+    /// `getDetectedNewline()`: the first end of a line that was read, `"\n"` or
+    /// `"\r\n"`; `None` before that.
     #[must_use]
     pub const fn get_detected_newline(&self) -> Option<&'static str> {
         self.newline
     }
 
-    /// `hasParentheses($startPos, $endPos)`.
+    /// `hasParentheses($startPos, $endPos)`: whether the tokens from
+    /// `start_pos` to `end_pos` are between parentheses.
     #[must_use]
     pub fn has_parentheses(&self, start_pos: usize, end_pos: usize) -> bool {
         self.has_token_immediately_before(start_pos, TokenKind::OpenParentheses)
